@@ -29,13 +29,17 @@ $produtos = $produtoModel->disponiveis();
 
     <section class="mx-auto -mt-20 h-32 w-[90%] max-w-5xl rounded-[10px] bg-verde-musgo sm:h-48 bg-linear-to-b from-verde-musgo to-black/40 border-4 border-bege-branco"></section>
 
-    <div class="pl-12 -mt-8 sm:-mt-6 mx-auto flex w-[90%] max-w-5xl items-end gap-4">
-        <div class="h-16 w-16 shrink-0 border-5 border-bege-branco bg-bege-branco sm:h-24 sm:w-24 rounded-md overflow-hidden">
-           <img src="../assets/images/kombi-logo.png" alt="Logo Kombi Coffee" class="h-full w-full object-contain">
+    <div class="pl-4 sm:pl-12 -mt-8 sm:-mt-6 mx-auto flex w-[90%] max-w-5xl items-end gap-4">
+        <div class="h-16 w-16 shrink-0 border-5 border-bege-branco bg-terracota sm:h-24 sm:w-24 rounded-md overflow-hidden">
+            <img src="../assets/images/kombi-logo.png" alt="Logo Kombi Coffee" class="h-full w-full object-contain">
+        </div>
+        <div class="-mb-3 sm:mb-0 sm:pb-2">
+            <h1 class="text-lg sm:text-4xl whitespace-nowrap font-bold text-black">KOMBI Coffee</h1>
+            <p class="hidden sm:block text-sm sm:text-base text-terracota"><strong>Aberto</strong></p>
         </div>
     </div>
 
-    <?php foreach ($produtos as $produto): ?>   
+    <?php foreach ($produtos as $produto): ?>
         <p><?= e($produto['nome']) ?></p>
     <?php endforeach;
     ?>
