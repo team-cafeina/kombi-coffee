@@ -7,7 +7,23 @@ O projeto moderniza as operações da cafeteria **KOMBI Coffee**, saindo de um m
 > Este repositório foi criado a partir do repositório-base da disciplina e agora representa o projeto da equipe **Team Cafeína**.
 
 ---
+## Equipe
 
+| Integrante | GitHub | Responsabilidade principal |
+|---|---|---|
+| Keven Mendonça | Keuww7 | Back-end Lead |
+| Melyssa Aguiar | asylemw | Front-end Lead |
+| Isabel Yuki | isabelyagama | Design Lead |
+| Guilherme Gomes | Guilherme10OK | Project Management Lead |
+---
+## Links do Projeto
+
+- 🎨 **Figma:** [Manual de Identidade Visual](https://www.figma.com/design/G4ler28A4wUx2lvPXFVH4t/Sem-t%C3%ADtulo?node-id=0-1&t=sx8cJzA542OYGBRw-1)
+- 📋 **Board de tarefas:** [Trello — Team Cafeína](https://trello.com/b/weNEFnFh/team-cafeina)
+- 🐙 **GitHub Organization:** [team-cafeina](https://github.com/team-cafeina)
+- 📦 **Repositório:** [kombi-coffee](https://github.com/team-cafeina/kombi-coffee)
+- 📚 **Notion — KOMBI Coffee:** [Página do projeto](https://app.notion.com/p/KOMBI-Coffee-3c33371c7b858035a35dffe18ee8199c)
+- 📑 **Notion — Requisitos:** [Requisitos, Stakeholders, Riscos, Aceite e Ferramentas](https://app.notion.com/p/Requisitos-KOMBI-Coffee-Stakeholders-Riscos-Aceite-e-Ferramentas-036ba177c3304e85b836ac1bba02710e)
 
 ## Fluxo inicial no GitHub
 
@@ -167,167 +183,9 @@ Backlog → Doing → Done
 
 Cada tarefa possui, sempre que aplicável: título, descrição, responsável, critérios de aceite, prazo e checklist.
 
-### Entregáveis da Atividade 01
-
-- [x] Nome da equipe definido
-- [x] Grupo com no máximo 4 integrantes
-- [x] Líderes definidos
-- [x] Segmento escolhido
-- [x] Nome da aplicação definido
-- [x] Problema e objetivo descritos
-- [x] Público-alvo definido
-- [x] Funcionalidades iniciais levantadas
-- [ ] Manual de Identidade Visual criado no Figma
-- [ ] Logo, cores e tipografia definidos
-- [x] Board de tarefas criado e organizado
-- [x] Links do Figma e board adicionados ao README
-
 ---
 
-## ATIVIDADE 02 — Setup do Projeto, Git e GitHub
-
-### 1. Personalização do repositório
-
-Após o Fork e o Clone, todos os exemplos e placeholders foram substituídos pelo conteúdo real do projeto: nome, descrição, integrantes, responsabilidades, links do Figma/Trello e estrutura do tema.
-
-### 2. Branches
-
-Não desenvolvemos diretamente na `main`. Padrão: `tipo/nome-da-tarefa`.
-
-```
-feature/login
-feature/home
-feature/cardapio-digital
-feature/admin-dashboard
-feature/ecommerce
-feature/estoque
-fix/login-validation
-docs/update-readme
-style/identity
-```
-
-### 3. Issues
-
-Templates em `.github/ISSUE_TEMPLATE/`: **Feature**, **Bug**, **Task técnica** e **Documentação**.
-
-Antes de desenvolver uma funcionalidade relevante, criamos uma Issue com:
-
-- Contexto;
-- Objetivo;
-- Escopo;
-- Critérios de aceitação.
-
-### 4. Pull Requests
-
-Template em `.github/PULL_REQUEST_TEMPLATE.md`. Toda alteração destinada à `main` passa por Pull Request.
-
-```
-Issue → Branch → Desenvolvimento → Commit → Push → Pull Request → Code Review → Merge
-```
-
-O Pull Request é revisado por outro integrante da equipe sempre que possível.
-
-### 5. Commits
-
-Seguimos o padrão **Conventional Commits**:
-
-```bash
-git commit -m "feat: cria estrutura inicial da home"
-git commit -m "feat: adiciona formulário de login"
-git commit -m "fix: corrige validação do formulário"
-git commit -m "style: aplica identidade visual"
-git commit -m "docs: atualiza instruções do projeto"
-git commit -m "refactor: reorganiza conexão com banco"
-```
-
-Evitamos mensagens como `teste`, `alteração`, `ajustes`, `final`, `commit novo` e `funcionando`.
-
-### 6. Estrutura do projeto
-
-```
-.
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   └── CODEOWNERS
-│
-├── frontend/
-│   ├── index.php
-│   ├── pages/
-│   ├── components/
-│   ├── css/
-│   ├── js/
-│   └── assets/
-│
-├── backend/
-│   ├── config/
-│   ├── controllers/
-│   ├── models/
-│   └── services/
-│
-├── database/
-│   ├── migrations/
-│   ├── seeds/
-│   └── database.sql
-│
-├── docs/
-├── readme_exemples/
-├── index.php
-├── .gitignore
-└── README.md
-```
-
-### 7. Setup do Front-end
-
-- HTML, CSS, JavaScript (quando necessário) e Bootstrap.
-- Arquivo-base: `frontend/index.php`, substituído pela interface definida no Figma.
-
-### 8. Setup do Back-end
-
-- PHP puro, estrutura em `backend/`.
-- Copie `backend/config/database.example.php` para `backend/config/database.php`.
-- O `database.php` está no `.gitignore` e **não deve ser versionado com credenciais reais**.
-
-### 9. Banco de Dados
-
-- MySQL + phpMyAdmin.
-- `database/database.sql` versiona a estrutura do banco.
-- Pelo menos duas entidades relacionadas, por exemplo: `pedidos` 1 ─── N `itens_pedido`, `produtos` 1 ─── N `itens_pedido`, `insumos` N ─── N `produtos` (ficha técnica).
-
-### 10. Primeiro fluxo colaborativo
-
-```
-Criar Issue → Criar Branch → Alterar o projeto → Criar Commit → Push
-→ Abrir Pull Request → Outro integrante revisar → Realizar Merge
-```
-
-### Entregáveis da Atividade 02
-
-- [ ] Organization criada com o nome da equipe
-- [ ] Repositório público dentro da Organization
-- [ ] Professor convidado
-- [ ] Todos os integrantes convidados
-- [ ] Fork realizado
-- [ ] Star realizada no repositório-base
-- [ ] Clone realizado dentro do `htdocs` do XAMPP
-- [ ] README personalizado
-- [ ] Estrutura inicial organizada
-- [ ] `.gitignore` configurado
-- [ ] Templates de Issues disponíveis
-- [ ] Template de Pull Request disponível
-- [ ] Issues iniciais criadas
-- [ ] Front-end inicial executando no XAMPP
-- [ ] Bootstrap configurado
-- [ ] Estrutura do back-end preparada
-- [ ] Estrutura do banco preparada
-- [ ] Pelo menos uma branch criada
-- [ ] Pelo menos um Pull Request aberto
-- [ ] Pelo menos um Code Review realizado
-- [ ] Pelo menos um Merge realizado via Pull Request
-
----
-
-## Requisitos obrigatórios do projeto final
+## Requisitos
 
 ### Autenticação
 
@@ -357,16 +215,6 @@ Funcional, navegável, organizada, consistente com o Figma e responsiva dentro d
 
 ---
 
-## Links do Projeto
-
-- 🎨 **Figma:** [Manual de Identidade Visual](https://www.figma.com/design/G4ler28A4wUx2lvPXFVH4t/Sem-t%C3%ADtulo?node-id=0-1&t=sx8cJzA542OYGBRw-1)
-- 📋 **Board de tarefas:** [Trello — Team Cafeína](https://trello.com/b/weNEFnFh/team-cafeina)
-- 🐙 **GitHub Organization:** [team-cafeina](https://github.com/team-cafeina)
-- 📦 **Repositório:** [kombi-coffee](https://github.com/team-cafeina/kombi-coffee)
-- 📚 **Notion — KOMBI Coffee:** [Página do projeto](https://app.notion.com/p/KOMBI-Coffee-3c33371c7b858035a35dffe18ee8199c)
-- 📑 **Notion — Requisitos:** [Requisitos, Stakeholders, Riscos, Aceite e Ferramentas](https://app.notion.com/p/Requisitos-KOMBI-Coffee-Stakeholders-Riscos-Aceite-e-Ferramentas-036ba177c3304e85b836ac1bba02710e)
-
----
 
 ## Documentação do projeto
 
@@ -384,7 +232,6 @@ Funcional, navegável, organizada, consistente com o Figma e responsiva dentro d
 
 - **Clientes presenciais:** acessam o cardápio via QR, fazem pedidos e, opcionalmente, pagam pelo celular.
 - **Clientes do e-commerce:** compram produtos, escolhem a retirada e acompanham o status.
-- **Equipe de implantação/desenvolvimento:** configura, treina, ajusta e mantém a solução.
 
 ### Requisitos Funcionais (RF)
 
@@ -426,17 +273,11 @@ Funcional, navegável, organizada, consistente com o Figma e responsiva dentro d
 
 ### Critérios de aceite (Definition of Done)
 
-**Módulo A — Cardápio Digital & Atendimento na Mesa**
 
-- [ ] O QR Code abre o cardápio **sem app** em navegadores comuns (Android/iOS).
-- [ ] Os itens exibem **foto, descrição, preço** e categoria.
-- [ ] O cliente consegue **montar e enviar o pedido**, que aparece no painel da produção.
+**Módulo A — E-commerce**
 
-**Módulo B — E-commerce**
-
-- [ ] Vitrine/catálogo com produtos da marca, com fotos e descrição.
 - [ ] Carrinho e checkout funcionando.
-- [ ] Opção de **retirada na loja (Click & Collect)**.
+
 
 **Projeto (geral)**
 
@@ -453,17 +294,6 @@ Funcional, navegável, organizada, consistente com o Figma e responsiva dentro d
 | XAMPP | Ambiente local (Apache, PHP, MySQL, phpMyAdmin) |
 | GitHub | Versionamento e colaboração |
 | VSCode | Editor de código |
-
----
-
-## Equipe
-
-| Integrante | GitHub | Responsabilidade principal |
-|---|---|---|
-| Keven Mendonça | Keuww7 | Back-end Lead |
-| Melyssa Aguiar | asylemw | Front-end Lead |
-| Isabel Yuki | isabelyagama | Design Lead |
-| Guilherme Gomes | Guilherme10OK | Project Management Lead |
 
 ---
 
