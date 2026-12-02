@@ -4,7 +4,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../backend/config/bootstrap.php';
 $produtoModel = new Produto($pdo);
 $produtos = $produtoModel->disponiveis();
-
 ?>
 
 <!DOCTYPE html>
@@ -33,9 +32,13 @@ $produtos = $produtoModel->disponiveis();
         <div class="h-16 w-16 shrink-0 border-5 border-bege-branco bg-terracota sm:h-24 sm:w-24 rounded-md overflow-hidden">
             <img src="../assets/images/kombi-logo.png" alt="Logo Kombi Coffee" class="h-full w-full object-contain">
         </div>
-        <div class="-mb-3 sm:mb-0 sm:pb-2">
-            <h1 class="text-lg sm:text-4xl whitespace-nowrap font-bold text-black">KOMBI Coffee</h1>
-            <p class="hidden sm:block text-sm sm:text-base text-terracota"><strong>Aberto</strong></p>
+        <div class="pb-2 sm:pb-0 sm:-mb-1 felx flex-col gap-1 sm:gap-2">
+            <h1 class="text-2xl sm:text-4xl whitespace-nowrap font-bold text-black">KOMBI Coffee</h1>
+            <div class="hidden sm:flex gap-3">
+                <p class="text-sm font-bold text-terracota">Fechado, abrimos amanhã às 9:00</p>
+                <p class="text-xs text-gray-500">São Paulo - SP</p>
+            </div>
+            <p class="hidden sm:block text-xs font-bold text-black">Mais informações</p>
         </div>
     </div>
 
