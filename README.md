@@ -7,18 +7,9 @@ O projeto moderniza as operações da cafeteria **KOMBI Coffee**, saindo de um m
 > Este repositório foi criado a partir do repositório-base da disciplina e agora representa o projeto da equipe **Team Cafeína**.
 
 ---
-## Equipe
-
-| Integrante | GitHub | Responsabilidade principal |
-|---|---|---|
-| Keven Mendonça | Keuww7 | Back-end Lead |
-| Melyssa Aguiar | asylemw | Front-end Lead |
-| Isabel Yuki | isabelyagama | Design Lead |
-| Guilherme Gomes | Guilherme10OK | Project Management Lead |
----
 ## Links do Projeto
 
-- 🎨 **Figma:** [Manual de Identidade Visual](https://www.figma.com/design/G4ler28A4wUx2lvPXFVH4t/Sem-t%C3%ADtulo?node-id=0-1&t=sx8cJzA542OYGBRw-1)
+- 🎨 **Figma:** [Final Design](https://www.figma.com/design/48bGvOMxhYRWMetm6SEJTm/KOMBI-Coffee?node-id=0-1&t=nrygyp2yzDfAWLxH-1)
 - 📋 **Board de tarefas:** [Trello — Team Cafeína](https://trello.com/b/weNEFnFh/team-cafeina)
 - 🐙 **GitHub Organization:** [team-cafeina](https://github.com/team-cafeina)
 - 📦 **Repositório:** [kombi-coffee](https://github.com/team-cafeina/kombi-coffee)
@@ -69,7 +60,7 @@ O arquivo inicial do banco está em `database/database.sql`.
 
 ---
 
-## ATIVIDADE 01 — Definição do Projeto
+Definição do Projeto
 
 ### 1. Formação da equipe
 
@@ -163,11 +154,9 @@ O Manual de Identidade Visual contém:
 - Aplicação em fundo claro e escuro;
 - Botão principal e secundário;
 - Campo de formulário;
-- Card;
 - Menu/Navbar;
-- Mensagens de sucesso e erro.
 
-🎨 [Acessar no Figma](https://www.figma.com/design/G4ler28A4wUx2lvPXFVH4t/Sem-t%C3%ADtulo?node-id=0-1&t=sx8cJzA542OYGBRw-1)
+🎨 [Acessar no Figma](https://www.figma.com/design/48bGvOMxhYRWMetm6SEJTm/KOMBI-Coffee?node-id=0-1&t=nrygyp2yzDfAWLxH-1)
 
 ### 5. Gestão das tarefas
 
@@ -185,25 +174,7 @@ Cada tarefa possui, sempre que aplicável: título, descrição, responsável, c
 
 ---
 
-## Requisitos
 
-### Autenticação
-
-- Tela de login;
-- Usuários armazenados no MySQL;
-- Senhas armazenadas com `password_hash()`;
-- Validação com `password_verify()`;
-- Sessão PHP para manter a autenticação.
-
-### Área administrativa
-
-Protegida e acessível apenas para usuários autorizados: `/frontend/pages/admin/`
-
-### Banco de dados
-
-- MySQL gerenciado via phpMyAdmin;
-- Pelo menos duas entidades relacionadas;
-- Chaves primárias e chaves estrangeiras quando aplicável.
 
 ### CRUD
 
@@ -214,7 +185,6 @@ Pelo menos uma entidade principal com **Create, Read, Update e Delete**.
 Funcional, navegável, organizada, consistente com o Figma e responsiva dentro do escopo definido pela equipe.
 
 ---
-
 
 ## Documentação do projeto
 
