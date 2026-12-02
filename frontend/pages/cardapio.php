@@ -42,10 +42,30 @@ $produtos = $produtoModel->disponiveis();
         </div>
     </div>
 
-    <?php foreach ($produtos as $produto): ?>
-        <p><?= e($produto['nome']) ?></p>
-    <?php endforeach;
-    ?>
+  <main class="mx-auto mt-6 w-[90%] max-w-5xl">
+    <h2 class="text-xl font-bold">Destaques</h2>
+
+    <div class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <?php foreach (array_slice($produtos, 0, 3) as $produto): ?>
+            <div class="overflow-hidden rounded-md bg-white shadow-sm">
+
+                <div class="aspect-[4/3] w-full bg-gray-200">
+                    <?php if (!empty($produto['imagem'])): ?>
+                        <img src="../<?= e($produto['imagem']) ?>" alt="<?= e($produto['nome']) ?>" class="h-full w-full object-cover">
+                    <?php endif; ?>
+                </div>
+
+                <div class="p-3">
+                    <h3 class="text-sm font-bold"><?= e($produto['nome']) ?></h3>
+                    <p class="text-xs text-gray-500"><?= e($produto['descricao']) ?></p>
+                    <p class="mt-2 text-sm">A partir de R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?></p>
+                </div>
+
+            </div>
+        <?php endforeach; ?>
+    </div>
+</main>
+
 </body>
 
 </html>
