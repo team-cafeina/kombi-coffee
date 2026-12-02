@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 require_once __DIR__ . '/../../backend/config/bootstrap.php';
 $produtoModel = new Produto($pdo);
@@ -16,26 +17,27 @@ $produtos = $produtoModel->disponiveis();
     <link rel="stylesheet" href="../assets/styles/app-output.css">
 </head>
 
-<body class="bg-begeBranco">
-    <header class = "w-full bg-terracota">
-        <nav class = "mx-auto flex max-w-5xl items-center justify-center flex-wrap gap-x-6 gap-y-2 px-4 py-3">
-        <a href="../index.php" class= "text-sm font-semibold text-white">Inicio</a>
-        <a href="#promocoes" class= "text-sm font-semibold text-white">Promoções</a>
-        <a href="#pedidos" class= "text-sm font-semibold text-white">Pedidos</a>
-        <a href="login.php" class= "text-sm font-semibold text-white">Entrar/Cadastrar</a>
+<body class="bg-bege-branco">
+    <header class="w-full bg-terracota pb-20 sm:pb-20">
+        <nav class="mx-auto flex max-w-5xl items-center justify-center flex-wrap gap-x-6 gap-y-2 px-4 py-5">
+            <a href="../index.php" class="text-base font-semibold  rounded-md bg-white px-3 py-1 text-terracota">Inicio</a>
+            <a href="#promocoes" class="text-base font-semibold text-white">Promoções</a>
+            <a href="#pedidos" class="text-base font-semibold text-white">Pedidos</a>
+            <a href="login.php" class="text-base font-semibold text-white">Entrar/Cadastrar</a>
         </nav>
     </header>
 
-    <section class ="mx-auto mt-6 h-32 w-[90%] max-w-5xl rounded-md bg-verde-musgo sm:h-48"></section>
+    <section class="mx-auto -mt-20 h-32 w-[90%] max-w-5xl rounded-[10px] bg-verde-musgo sm:h-48 bg-linear-to-b from-verde-musgo to-black/40 border-4 border-bege-branco"></section>
 
-    <div class="relative mx-auto -mt-4 flex w-[90%] max-w-5xl items-end gap-4">
-        <div class= "h-16 w-16 shrink-0 border-2 border-white bg-verde-musgo">
+    <div class="pl-12 -mt-8 sm:-mt-6 mx-auto flex w-[90%] max-w-5xl items-end gap-4">
+        <div class="h-16 w-16 shrink-0 border-5 border-bege-branco bg-bege-branco sm:h-24 sm:w-24 rounded-md overflow-hidden">
+           <img src="../assets/images/kombi-logo.png" alt="Logo Kombi Coffee" class="h-full w-full object-contain">
         </div>
     </div>
 
-    <?php foreach ($produtos as $produto): ?>
-    <p><?=  e($produto['nome']) ?></p>
-    <?php endforeach;      
+    <?php foreach ($produtos as $produto): ?>   
+        <p><?= e($produto['nome']) ?></p>
+    <?php endforeach;
     ?>
 </body>
 
