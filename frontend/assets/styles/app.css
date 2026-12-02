@@ -1,0 +1,10 @@
+@import "tailwindcss" source(none);
+@source "../../**/*.php";
+
+@theme{
+--color-bege-branco: #FFFFF4;
+--color-terracota : #E35336;
+--color-marrom-cafe: #8D4805;
+--color-mostarda: #E2A700;
+--color-verde-musgo: #7E8C54; 
+}
