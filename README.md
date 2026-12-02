@@ -249,12 +249,6 @@ Funcional, navegável, organizada, consistente com o Figma e responsiva dentro d
 - [ ] Carrinho e checkout funcionando.
 
 
-**Projeto (geral)**
-
-- [ ] Treinamento concluído e material de apoio rápido disponível.
-- [ ] Fluxos principais documentados (mínimo para operação).
-- [ ] Ajustes do piloto aplicados antes do lançamento total.
-
 ### Ferramentas
 
 | Ferramenta | Uso |
