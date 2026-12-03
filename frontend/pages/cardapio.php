@@ -4,6 +4,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../backend/config/bootstrap.php';
 $produtoModel = new Produto($pdo);
 $produtos = $produtoModel->disponiveis();
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$carrinho = new Carrinho();
+$avisoErro = get_flash('error');
+$avisoSucesso = get_flash('success');
 $categorias = [];
 foreach ($produtos as $produto) {
     $categorias[$produto['categoria']][] = $produto;
