@@ -10,10 +10,6 @@ if (empty($_SESSION['csrf_token'])) {
 $carrinho = new Carrinho();
 $avisoErro = get_flash('error');
 $avisoSucesso = get_flash('success');
-$categorias = [];
-foreach ($produtos as $produto) {
-    $categorias[$produto['categoria']][] = $produto;
-}
 ?>
 
 <!DOCTYPE html>
@@ -23,10 +19,15 @@ foreach ($produtos as $produto) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cardápio Kombi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/styles/app-output.css">
     <link rel="stylesheet" href="../assets/styles/app-output.css">
 </head>
 
-<body class="bg-bege-branco">
+<body class="bg-bege-branco font-[family-name:'Rubik',_sans-serif]">
     <header class="w-full bg-marrom-cafe pb-20 sm:pb-20">
 
         <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-24 gap-y-2 px-4 py-4">
@@ -66,29 +67,106 @@ foreach ($produtos as $produto) {
         </div>
     </div>
 
-    <div class="mx-auto mt-6 grid w-[90%] max-w-5xl grid-cols-1 gap-4 lg:grid-cols-3">
+    <div class="mx-auto mt-10 grid w-[90%] max-w-5xl grid-cols-1 gap-4 lg:grid-cols-3">
         <main class="min-w-0 lg:col-span-2">
             <input type="search" placeholder="Busque por um produto" class="mb-4 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-xs text-gray-700 placeholder:text-gray-400 focus:border-marrom-cafe focus:outline-none sm:w-56">
-            <h2 class="text-xl font-bold">Destaques</h2>
-            <div class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <?php foreach (array_slice($produtos, 0, 3) as $produto): ?>
-                    <div class="overflow-hidden rounded-md bg-white shadow-sm">
 
-                        <div class="aspect-[4/3] w-full bg-gray-200">
-                            <?php if (!empty($produto['imagem'])): ?>
-                                <img src="../<?= e($produto['imagem']) ?>" alt="<?= e($produto['nome']) ?>" class="h-full w-full object-cover">
-                            <?php endif; ?>
+            <section class="-mt-1">
+                <h2 class="text-xl font-bold text-terracota">Especial de Natal</h2>
+                <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+
+                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm">
+                        <div class="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-200">
+                            <img src="../assets/images/kit-presente.png" alt="Kit Presente - KOMBI Christmas" class="h-full w-full object-cover">
+                            <img src="../assets/images/presente.png" alt="" class="absolute right-2 top-2 h-6 w-6">
                         </div>
-
-                        <div class="p-3">
-                            <h3 class="text-sm font-bold"><?= e($produto['nome']) ?></h3>
-                            <p class="text-xs text-gray-500"><?= e($produto['descricao']) ?></p>
-                            <p class="mt-2 text-sm">A partir de R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?></p>
+                        <div class="flex flex-1 flex-col px-1.5 pb-1.5">
+                            <h3 class="mt-2 text-sm font-medium text-gray-800">Kit Presente - KOMBI Christmas</h3>
+                            <p class="mt-2 text-xs text-gray-500">Trem de decoração, caneca papai noel e panetone trufado</p>
+                            <p class="mt-auto pt-4 text-sm text-gray-900">R$ 210,00</p>
                         </div>
-
                     </div>
-                <?php endforeach; ?>
-            </div>
+
+                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm">
+                        <div class="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-200">
+                            <img src="../assets/images/torta-morango.png" alt="KOMBI Strawberry Pie" class="h-full w-full object-cover">
+                            <img src="../assets/images/presente.png" alt="" class="absolute right-2 top-2 h-6 w-6">
+                        </div>
+                        <div class="flex flex-1 flex-col px-1.5 pb-1.5">
+                            <h3 class="mt-2 text-sm font-medium text-gray-800">KOMBI Strawberry Pie</h3>
+                            <p class="mt-2 text-xs text-gray-500">Torta de morango natalina</p>
+                            <p class="mt-auto pt-4 text-sm text-gray-900">R$ 90,00</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm">
+                        <div class="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-200">
+                            <img src="../assets/images/avela-caramelo.png" alt="Avelã Caramelo Latte" class="h-full w-full object-cover">
+                            <span class="absolute bottom-2 right-2 rounded-sm bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold text-white">-20%</span>
+                        </div>
+                        <div class="flex flex-1 flex-col px-1.5 pb-1.5">
+                            <h3 class="mt-2 text-sm font-medium text-gray-800">Avelã Caramelo Latte</h3>
+                            <p class="mt-2 text-xs text-gray-500">Latte de caramelo com extrato de avelã</p>
+                            <p class="mt-auto pt-4 text-sm">
+                                <span class="font-medium text-emerald-600">R$ 15,90</span>
+                                <span class="text-xs text-gray-400 line-through">R$ 19,90</span>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="mt-6">
+                <h2 class="text-xl font-bold text-verde-musgo">Oferta!</h2>
+
+                <article class="mt-2 flex min-h-[138px] w-full max-w-[395px] items-stretch gap-2 rounded-lg border border-gray-200 bg-white p-2 shadow-sm">
+                    <div class="flex min-w-0 flex-1 flex-col">
+                        <h3 class="text-sm font-semibold text-gray-700">Christmas Breakfast</h3>
+
+                        <p class="mt-2 text-xs text-gray-500">
+                            2 cappuccinos, 1 torta de frango e um cookie
+                        </p>
+
+                        <div class="mt-auto flex flex-col">
+                            <span class="text-xs text-red-600 line-through">R$ 90,00</span>
+                            <span class="text-sm text-emerald-600">R$ 75,00</span>
+                        </div>
+                    </div>
+
+                    <div class="relative w-36 shrink-0 overflow-hidden rounded-md">
+                        <img src="../assets/images/image-oferta.png"
+                            alt="Café da manhã de Natal"
+                            class="h-full w-full object-cover">
+
+                        <img src="../assets/images/presente.png"
+                            alt=""
+                            class="absolute right-1 top-1 z-10 h-5 w-5 object-contain">
+                    </div>
+                </article>
+            </section>
+
+            <section class="mt-6">
+                <h2 class="text-xl font-bold text-terracota">KOMBI Menu</h2>
+                <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+
+                    <?php foreach ($produtos as $produto): ?>
+                        <div class="flex items-center justify-between gap-3 rounded-md border border-gray-200 bg-white p-2 shadow-sm">
+                            <div class="min-w-0">
+                                <h3 class="text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
+                                <p class="text-xs text-gray-500"><?= e($produto['descricao']) ?></p>
+                                <p class="mt-1 text-sm text-gray-900">R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?></p>
+                            </div>
+                            <div class="h-16 w-20 shrink-0 overflow-hidden rounded-md bg-gray-200">
+                                <?php if (!empty($produto['imagem'])): ?>
+                                    <img src="../<?= e($produto['imagem']) ?>" alt="<?= e($produto['nome']) ?>" class="h-full w-full object-cover">
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+
+                </div>
+            </section>
         </main>
         <aside class="flex min-w-0 flex-col gap-3 lg:-mt-22">
             <div class="rounded-md border border-gray-200 bg-white p-3 shadow-sm">
