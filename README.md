@@ -42,7 +42,7 @@ Inicie Apache e MySQL;
 Confirme que o repositório está em C:\xampp\htdocs;
 Acesse no navegador: http://localhost/kombi-coffee/
 O index.php da raiz redireciona para a aplicação em frontend/.
-
+---
 ## Ambiente de desenvolvimento — XAMPP
 
 O projeto roda localmente com:
