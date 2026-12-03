@@ -50,8 +50,7 @@ O projeto moderniza as operações da cafeteria **KOMBI Coffee**, saindo de um m
 ### Fluxo Inicial no GitHub
 
 1. **Organization:** [`team-cafeina`](https://github.com/team-cafeina).
-2. **Acesso:** Integrantes e professor (`@USUARIO_DO_PROFESSOR`) adicionados à Organization.
-3. **Repositório:** Fork do repositório-base mantido como **público**, nomeado como `kombi-coffee`.
+2. **Acesso:** Integrantes e professor @EduardoVitorInocencio adicionados à Organization.
 4. **Clone:** Clonar o projeto dentro da pasta `htdocs` do XAMPP:
 
 ```bash
