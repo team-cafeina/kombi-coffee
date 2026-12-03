@@ -4,6 +4,18 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../backend/config/bootstrap.php';
 $produtoModel = new Produto($pdo);
 $produtos = $produtoModel->disponiveis();
+
+$bebidas = [];
+$comidas = [];
+
+foreach ($produtos as $produto) {
+    if (in_array($produto['categoria'], ['Bebidas Frias', 'Cafés'], true)) {
+        $bebidas[] = $produto;
+    } else {
+        $comidas[] = $produto;
+    }
+}
+
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -23,7 +35,6 @@ $avisoSucesso = get_flash('success');
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../assets/styles/app-output.css">
     <link rel="stylesheet" href="../assets/styles/app-output.css">
 </head>
 
@@ -148,22 +159,55 @@ $avisoSucesso = get_flash('success');
 
             <section class="mt-6">
                 <h2 class="text-xl font-bold text-terracota">KOMBI Menu</h2>
-                <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div class="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2">
 
-                    <?php foreach ($produtos as $produto): ?>
-                        <div class="flex items-center justify-between gap-3 rounded-md border border-gray-200 bg-white p-2 shadow-sm">
-                            <div class="min-w-0">
-                                <h3 class="text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
-                                <p class="text-xs text-gray-500"><?= e($produto['descricao']) ?></p>
-                                <p class="mt-1 text-sm text-gray-900">R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?></p>
+                    <div class="flex flex-col gap-3">
+                        <?php foreach ($bebidas as $produto): ?>
+                            <div class="flex h-28 items-center gap-3 overflow-hidden rounded-md border border-gray-200 bg-white p-2 shadow-sm">
+                                <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
+                                    <h3 class="truncate text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
+                                    <p class="line-clamp-2 text-xs text-gray-500"><?= e($produto['descricao'] ?? '') ?></p>
+                                    <p class="text-sm text-gray-900">
+                                        R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>
+                                    </p>
+                                </div>
+
+                                <div class="relative h-20 w-24 shrink-0 overflow-hidden rounded-md bg-white">
+                                    <?php if (!empty($produto['imagem'])): ?>
+                                        <img src="../<?= e($produto['imagem']) ?>"
+                                            alt="<?= e($produto['nome']) ?>"
+                                            class="h-full w-full object-contain">
+                                    <?php endif; ?>
+                                    <img src="../assets/images/presente.png" alt=""
+                                        class="absolute right-1 top-1 z-10 h-5 w-5 object-contain">
+                                </div>
                             </div>
-                            <div class="h-16 w-20 shrink-0 overflow-hidden rounded-md bg-gray-200">
-                                <?php if (!empty($produto['imagem'])): ?>
-                                    <img src="../<?= e($produto['imagem']) ?>" alt="<?= e($produto['nome']) ?>" class="h-full w-full object-cover">
-                                <?php endif; ?>
+                        <?php endforeach; ?>
+                    </div>
+
+                    <div class="flex flex-col gap-3">
+                        <?php foreach ($comidas as $produto): ?>
+                            <div class="flex h-28 items-center overflow-hidden gap-3 rounded-md border border-gray-200 bg-white p-2 shadow-sm">
+                                <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
+                                    <h3 class="truncate text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
+                                    <p class="text-xs line-clamp-2 text-gray-500"><?= e($produto['descricao'] ?? '') ?></p>
+                                    <p class="text-sm text-gray-900">
+                                        R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>
+                                    </p>
+                                </div>
+
+                                <div class="relative h-20 w-24 shrink-0 overflow-hidden rounded-md bg-white">
+                                    <?php if (!empty($produto['imagem'])): ?>
+                                        <img src="../<?= e($produto['imagem']) ?>"
+                                            alt="<?= e($produto['nome']) ?>"
+                                            class="h-full w-full object-contain">
+                                    <?php endif; ?>
+                                    <img src="../assets/images/presente.png" alt=""
+                                        class="absolute right-1 top-1 z-10 h-5 w-5 object-contain">
+                                </div>
                             </div>
-                        </div>
-                    <?php endforeach; ?>
+                        <?php endforeach; ?>
+                    </div>
 
                 </div>
             </section>
