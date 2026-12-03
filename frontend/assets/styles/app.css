@@ -8,3 +8,6 @@
 --color-mostarda: #E2A700;
 --color-verde-musgo: #7E8C54; 
 }
+html {
+  scroll-behavior: smooth;
+}

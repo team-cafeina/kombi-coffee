@@ -25,7 +25,7 @@ $avisoSucesso = get_flash('success');
 ?>
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
@@ -48,9 +48,9 @@ $avisoSucesso = get_flash('success');
                 <img src="../assets/images/inicio.png" alt="logo de início" class="h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110">
                 <span>Início</span>
             </a>
-            <a href="#oferta" class="group flex items-center gap-3 px-3 py-2 text-base font-bold  text-white transition duration-200 ease-out hover:-translate-y-2">
+            <a href="#ofertas" class="group flex items-center gap-3 px-3 py-2 text-base font-bold  text-white transition duration-200 ease-out hover:-translate-y-2">
                 <img src="../assets/images/oferta.png" alt="logo de oferta" class="h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110">
-                <span>Oferta</span>
+                <span>Ofertas</span>
             </a>
             <a href="#pedidos" class="group flex items-center gap-3 px-4 py-2.5 text-base font-bold text-white transition duration-200 ease-out hover:-translate-y-2">
                 <img src="../assets/images/sacola-mini.png" alt="logo de pedidos" class="h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110">
@@ -86,9 +86,18 @@ $avisoSucesso = get_flash('success');
                 <h2 class="text-xl font-bold text-terracota">Especial de Natal</h2>
                 <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
 
-                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md">
-                        <div class="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-200">
-                            <img src="../assets/images/kit-presente.png" alt="Kit Presente - KOMBI Christmas" class="h-full w-full object-cover">
+                    <!--Primeiro card - Kit Presente  -->
+
+                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md"
+                        role=" button"
+                        tabindex="0"
+                        data-produto-modal
+                        data-nome="Kit Presente - KOMBI Christmas"
+                        data-descricao="Trem de decoração, caneca papai noel e panetone trufado"
+                        data-preco="210,00"
+                        data-imagem="../assets/images/presentao.png">
+                        <div class=" relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-200">
+                            <img src="../assets/images/presentao.png" alt="Kit Presente - KOMBI Christmas" class="h-full w-full object-cover">
                             <img src="../assets/images/presente.png" alt="" class="absolute right-2 top-2 h-6 w-6">
                         </div>
                         <div class="flex flex-1 flex-col px-1.5 pb-1.5">
@@ -98,9 +107,18 @@ $avisoSucesso = get_flash('success');
                         </div>
                     </div>
 
-                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md">
+                    <!--Segundo card - Torta de Morango  -->
+
+                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md"
+                        role=" button"
+                        tabindex="0"
+                        data-produto-modal
+                        data-nome=" KOMBI Strawberry Pie"
+                        data-descricao="Torta de morango natalina"
+                        data-preco="90,00"
+                        data-imagem="../assets/images/tortagg.png">
                         <div class="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-200">
-                            <img src="../assets/images/torta-morango.png" alt="KOMBI Strawberry Pie" class="h-full w-full object-cover">
+                            <img src="../assets/images/tortagg.png" alt="KOMBI Strawberry Pie" class="h-full w-full object-cover">
                             <img src="../assets/images/presente.png" alt="" class="absolute right-2 top-2 h-6 w-6">
                         </div>
                         <div class="flex flex-1 flex-col px-1.5 pb-1.5">
@@ -110,9 +128,18 @@ $avisoSucesso = get_flash('success');
                         </div>
                     </div>
 
-                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md">
+                    <!--Terceiro card - Avelã Caramelo Latte  -->
+
+                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md"
+                        role=" button"
+                        tabindex="0"
+                        data-produto-modal
+                        data-nome="Avelã Caramelo Latte"
+                        data-descricao="Latte de caramelo com extrato de avelã"
+                        data-preco="de R$19,90 por R$15,90"
+                        data-imagem="../assets/images/avelazao.png">
                         <div class="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-200">
-                            <img src="../assets/images/avela-caramelo.png" alt="Avelã Caramelo Latte" class="h-full w-full object-cover">
+                            <img src="../assets/images/avelazao.png" alt="Avelã Caramelo Latte" class="h-full w-full object-cover">
                             <span class="absolute bottom-2 right-2 rounded-sm bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold text-white">-20%</span>
                         </div>
                         <div class="flex flex-1 flex-col px-1.5 pb-1.5">
@@ -128,10 +155,19 @@ $avisoSucesso = get_flash('success');
                 </div>
             </section>
 
-            <section class="mt-6">
+            <!-- Seção de Oferta -->
+
+            <section id="ofertas" class="mt-6">
                 <h2 class="text-xl font-bold text-verde-musgo">Oferta!</h2>
 
-                <article class="mt-2 flex min-h-[138px] w-full max-w-[395px] items-stretch gap-2 rounded-lg border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md">
+                <article class="mt-2 flex min-h-[138px] w-full max-w-[395px] items-stretch gap-2 rounded-lg border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md"
+                 role=" button"
+                        tabindex="0"
+                        data-produto-modal
+                        data-nome="Christmas Breakfast"
+                        data-descricao="2 cappuccinos, 1 torta de frango e um cookie"
+                        data-preco="de R$90,00 por R$75,00"
+                        data-imagem="../assets/images/cafezao.png">
                     <div class="flex min-w-0 flex-1 flex-col">
                         <h3 class="text-sm font-semibold text-gray-700">Christmas Breakfast</h3>
 
@@ -157,6 +193,8 @@ $avisoSucesso = get_flash('success');
                 </article>
             </section>
 
+            <!-- Seção de Cardápio -->
+
             <section class="mt-6">
                 <h2 class="text-xl font-bold text-terracota">KOMBI Menu</h2>
                 <div class="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -172,60 +210,60 @@ $avisoSucesso = get_flash('success');
                                 data-preco="R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>"
                                 data-imagem="../<?= e($produto['imagem'] ?? '') ?>"
                                 class="flex h-28 cursor-pointer items-center gap-3 overflow-hidden rounded-md border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md focus-visible:outline-2">
-                                    <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
-                                        <h3 class="truncate text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
-                                        <p class="line-clamp-2 text-xs text-gray-500"><?= e($produto['descricao'] ?? '') ?></p>
-                                        <p class="text-sm text-gray-900">
-                                            R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>
-                                        </p>
-                                    </div>
-
-                                    <div class="relative h-20 w-24 shrink-0 overflow-hidden rounded-md bg-white">
-                                        <?php if (!empty($produto['imagem'])): ?>
-                                            <img src="../<?= e($produto['imagem']) ?>"
-                                                alt="<?= e($produto['nome']) ?>"
-                                                class="h-full w-full object-contain">
-                                        <?php endif; ?>
-                                        <img src="../assets/images/presente.png" alt=""
-                                            class="absolute right-1 top-1 z-10 h-5 w-5 object-contain">
-                                    </div>
+                                <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
+                                    <h3 class="truncate text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
+                                    <p class="line-clamp-2 text-xs text-gray-500"><?= e($produto['descricao'] ?? '') ?></p>
+                                    <p class="text-sm text-gray-900">
+                                        R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>
+                                    </p>
                                 </div>
-                            <?php endforeach; ?>
+
+                                <div class="relative h-20 w-24 shrink-0 overflow-hidden rounded-md bg-white">
+                                    <?php if (!empty($produto['imagem'])): ?>
+                                        <img src="../<?= e($produto['imagem']) ?>"
+                                            alt="<?= e($produto['nome']) ?>"
+                                            class="h-full w-full object-contain">
+                                    <?php endif; ?>
+                                    <img src="../assets/images/presente.png" alt=""
+                                        class="absolute right-1 top-1 z-10 h-5 w-5 object-contain">
+                                </div>
                             </div>
+                        <?php endforeach; ?>
+                    </div>
 
-                            <div class="flex flex-col gap-3">
-                                <?php foreach ($comidas as $produto): ?>
-                                    <div
-                                        role="button"
-                                        tabindex="0"
-                                        data-produto-modal
-                                        data-nome="<?= e($produto['nome']) ?>"
-                                        data-descricao="<?= e($produto['descricao'] ?? '') ?>"
-                                        data-preco="R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>"
-                                        data-imagem="../<?= e($produto['imagem'] ?? '') ?>"
-                                        class="flex h-28 cursor-pointer items-center gap-3 overflow-hidden rounded-md border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md focus-visible:outline-2">
-                                        <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
-                                                <h3 class="truncate text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
-                                                <p class="text-xs line-clamp-2 text-gray-500"><?= e($produto['descricao'] ?? '') ?></p>
-                                                <p class="text-sm text-gray-900">
-                                                    R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>
-                                                </p>
-                                            </div>
+                    <div class="flex flex-col gap-3">
+                        <?php foreach ($comidas as $produto): ?>
+                            <div
+                                role="button"
+                                tabindex="0"
+                                data-produto-modal
+                                data-nome="<?= e($produto['nome']) ?>"
+                                data-descricao="<?= e($produto['descricao'] ?? '') ?>"
+                                data-preco="R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>"
+                                data-imagem="../<?= e($produto['imagem'] ?? '') ?>"
+                                class="flex h-28 cursor-pointer items-center gap-3 overflow-hidden rounded-md border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md focus-visible:outline-2">
+                                <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
+                                    <h3 class="truncate text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
+                                    <p class="text-xs line-clamp-2 text-gray-500"><?= e($produto['descricao'] ?? '') ?></p>
+                                    <p class="text-sm text-gray-900">
+                                        R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>
+                                    </p>
+                                </div>
 
-                                            <div class="relative h-20 w-24 shrink-0 overflow-hidden rounded-md bg-white">
-                                                <?php if (!empty($produto['imagem'])): ?>
-                                                    <img src="../<?= e($produto['imagem']) ?>"
-                                                        alt="<?= e($produto['nome']) ?>"
-                                                        class="h-full w-full object-contain">
-                                                <?php endif; ?>
-                                                <img src="../assets/images/presente.png" alt=""
-                                                    class="absolute right-1 top-1 z-10 h-5 w-5 object-contain">
-                                            </div>
-                                        </div>
-                                    <?php endforeach; ?>
-                                    </div>
-
+                                <div class="relative h-20 w-24 shrink-0 overflow-hidden rounded-md bg-white">
+                                    <?php if (!empty($produto['imagem'])): ?>
+                                        <img src="../<?= e($produto['imagem']) ?>"
+                                            alt="<?= e($produto['nome']) ?>"
+                                            class="h-full w-full object-contain">
+                                    <?php endif; ?>
+                                    <img src="../assets/images/presente.png" alt=""
+                                        class="absolute right-1 top-1 z-10 h-5 w-5 object-contain">
+                                </div>
                             </div>
+                        <?php endforeach; ?>
+                    </div>
+
+                </div>
             </section>
         </main>
         <aside class="flex min-w-0 flex-col gap-3 lg:-mt-22">
@@ -278,39 +316,68 @@ $avisoSucesso = get_flash('success');
         </p>
     </footer>
     <script>
-    const modalProduto = document.getElementById('modal-produto');
-    const imagemModal = document.getElementById('modal-produto-imagem');
-    const nomeModal = document.getElementById('modal-produto-nome');
-    const descricaoModal = document.getElementById('modal-produto-descricao');
-    const precoModal = document.getElementById('modal-produto-preco');
+        const modalProduto = document.getElementById('modal-produto');
+        const imagemModal = document.getElementById('modal-produto-imagem');
+        const nomeModal = document.getElementById('modal-produto-nome');
+        const descricaoModal = document.getElementById('modal-produto-descricao');
+        const precoModal = document.getElementById('modal-produto-preco');
 
-    document.querySelectorAll('[data-produto-modal]').forEach((card) => {
-        const abrirModal = () => {
-            nomeModal.textContent = card.dataset.nome;
-            descricaoModal.textContent = card.dataset.descricao;
-            precoModal.textContent = card.dataset.preco;
-            imagemModal.src = card.dataset.imagem;
-            imagemModal.alt = `Imagem de ${card.dataset.nome}`;
+        document.querySelectorAll('[data-produto-modal]').forEach((card) => {
+            const abrirModal = () => {
+                nomeModal.textContent = card.dataset.nome;
+                descricaoModal.textContent = card.dataset.descricao;
+                precoModal.textContent = card.dataset.preco;
+                imagemModal.src = card.dataset.imagem;
+                imagemModal.alt = `Imagem de ${card.dataset.nome}`;
 
-            modalProduto.showModal();
-        };
+                modalProduto.showModal();
+            };
 
-        card.addEventListener('click', abrirModal);
+            card.addEventListener('click', abrirModal);
 
-        card.addEventListener('keydown', (evento) => {
-            if (evento.key === 'Enter' || evento.key === ' ') {
-                evento.preventDefault();
-                abrirModal();
+            card.addEventListener('keydown', (evento) => {
+                if (evento.key === 'Enter' || evento.key === ' ') {
+                    evento.preventDefault();
+                    abrirModal();
+                }
+            });
+        });
+
+        modalProduto.addEventListener('click', (evento) => {
+            if (evento.target === modalProduto) {
+                modalProduto.close();
             }
         });
-    });
+        const linkOferta = document.querySelector('a[href="#ofertas"]');
+        const secaoOferta = document.getElementById('ofertas');
 
-    modalProduto.addEventListener('click', (evento) => {
-        if (evento.target === modalProduto) {
-            modalProduto.close();
+        if (linkOferta && secaoOferta) {
+            linkOferta.addEventListener('click', (evento) => {
+                evento.preventDefault();
+
+                const inicio = window.scrollY;
+                const destino = secaoOferta.getBoundingClientRect().top + inicio;
+                const duracao = 1200;
+                const inicioAnimacao = performance.now();
+
+                function rolar(agora) {
+                    const progresso = Math.min(
+                        (agora - inicioAnimacao) / duracao,
+                        1
+                    );
+                    const suavizado = 1 - Math.pow(1 - progresso, 3);
+
+                    window.scrollTo(0, inicio + (destino - inicio) * suavizado);
+
+                    if (progresso < 1) {
+                        requestAnimationFrame(rolar);
+                    }
+                }
+
+                requestAnimationFrame(rolar);
+            });
         }
-    });
-</script>
+    </script>
 </body>
 
 </html>
