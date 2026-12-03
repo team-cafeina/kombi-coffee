@@ -163,53 +163,69 @@ $avisoSucesso = get_flash('success');
 
                     <div class="flex flex-col gap-3">
                         <?php foreach ($bebidas as $produto): ?>
-                            <div class="flex h-28 items-center gap-3 overflow-hidden rounded-md border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md">
-                                <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
-                                    <h3 class="truncate text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
-                                    <p class="line-clamp-2 text-xs text-gray-500"><?= e($produto['descricao'] ?? '') ?></p>
-                                    <p class="text-sm text-gray-900">
-                                        R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>
-                                    </p>
-                                </div>
+                            <div
+                                role="button"
+                                tabindex="0"
+                                data-produto-modal
+                                data-nome="<?= e($produto['nome']) ?>"
+                                data-descricao="<?= e($produto['descricao'] ?? '') ?>"
+                                data-preco="R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>"
+                                data-imagem="../<?= e($produto['imagem'] ?? '') ?>"
+                                class="flex h-28 cursor-pointer items-center gap-3 overflow-hidden rounded-md border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md focus-visible:outline-2">
+                                    <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
+                                        <h3 class="truncate text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
+                                        <p class="line-clamp-2 text-xs text-gray-500"><?= e($produto['descricao'] ?? '') ?></p>
+                                        <p class="text-sm text-gray-900">
+                                            R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>
+                                        </p>
+                                    </div>
 
-                                <div class="relative h-20 w-24 shrink-0 overflow-hidden rounded-md bg-white">
-                                    <?php if (!empty($produto['imagem'])): ?>
-                                        <img src="../<?= e($produto['imagem']) ?>"
-                                            alt="<?= e($produto['nome']) ?>"
-                                            class="h-full w-full object-contain">
-                                    <?php endif; ?>
-                                    <img src="../assets/images/presente.png" alt=""
-                                        class="absolute right-1 top-1 z-10 h-5 w-5 object-contain">
+                                    <div class="relative h-20 w-24 shrink-0 overflow-hidden rounded-md bg-white">
+                                        <?php if (!empty($produto['imagem'])): ?>
+                                            <img src="../<?= e($produto['imagem']) ?>"
+                                                alt="<?= e($produto['nome']) ?>"
+                                                class="h-full w-full object-contain">
+                                        <?php endif; ?>
+                                        <img src="../assets/images/presente.png" alt=""
+                                            class="absolute right-1 top-1 z-10 h-5 w-5 object-contain">
+                                    </div>
                                 </div>
+                            <?php endforeach; ?>
                             </div>
-                        <?php endforeach; ?>
-                    </div>
 
-                    <div class="flex flex-col gap-3">
-                        <?php foreach ($comidas as $produto): ?>
-                            <div class="flex h-28 items-center overflow-hidden gap-3 rounded-md border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md">
-                                <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
-                                    <h3 class="truncate text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
-                                    <p class="text-xs line-clamp-2 text-gray-500"><?= e($produto['descricao'] ?? '') ?></p>
-                                    <p class="text-sm text-gray-900">
-                                        R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>
-                                    </p>
-                                </div>
+                            <div class="flex flex-col gap-3">
+                                <?php foreach ($comidas as $produto): ?>
+                                    <div
+                                        role="button"
+                                        tabindex="0"
+                                        data-produto-modal
+                                        data-nome="<?= e($produto['nome']) ?>"
+                                        data-descricao="<?= e($produto['descricao'] ?? '') ?>"
+                                        data-preco="R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>"
+                                        data-imagem="../<?= e($produto['imagem'] ?? '') ?>"
+                                        class="flex h-28 cursor-pointer items-center gap-3 overflow-hidden rounded-md border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md focus-visible:outline-2">
+                                        <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
+                                                <h3 class="truncate text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
+                                                <p class="text-xs line-clamp-2 text-gray-500"><?= e($produto['descricao'] ?? '') ?></p>
+                                                <p class="text-sm text-gray-900">
+                                                    R$ <?= number_format((float) $produto['preco_venda'], 2, ',', '.') ?>
+                                                </p>
+                                            </div>
 
-                                <div class="relative h-20 w-24 shrink-0 overflow-hidden rounded-md bg-white">
-                                    <?php if (!empty($produto['imagem'])): ?>
-                                        <img src="../<?= e($produto['imagem']) ?>"
-                                            alt="<?= e($produto['nome']) ?>"
-                                            class="h-full w-full object-contain">
-                                    <?php endif; ?>
-                                    <img src="../assets/images/presente.png" alt=""
-                                        class="absolute right-1 top-1 z-10 h-5 w-5 object-contain">
-                                </div>
+                                            <div class="relative h-20 w-24 shrink-0 overflow-hidden rounded-md bg-white">
+                                                <?php if (!empty($produto['imagem'])): ?>
+                                                    <img src="../<?= e($produto['imagem']) ?>"
+                                                        alt="<?= e($produto['nome']) ?>"
+                                                        class="h-full w-full object-contain">
+                                                <?php endif; ?>
+                                                <img src="../assets/images/presente.png" alt=""
+                                                    class="absolute right-1 top-1 z-10 h-5 w-5 object-contain">
+                                            </div>
+                                        </div>
+                                    <?php endforeach; ?>
+                                    </div>
+
                             </div>
-                        <?php endforeach; ?>
-                    </div>
-
-                </div>
             </section>
         </main>
         <aside class="flex min-w-0 flex-col gap-3 lg:-mt-22">
@@ -235,11 +251,66 @@ $avisoSucesso = get_flash('success');
 
         </aside>
     </div>
+    <dialog id="modal-produto"
+        class="m-auto w-[90%] max-w-3xl overflow-hidden rounded-2xl border-0 bg-white p-0 shadow-xl backdrop:bg-black/60">
+
+        <div class="relative grid grid-cols-1 sm:grid-cols-2">
+            <form method="dialog" class="absolute right-3 top-3 z-10">
+                <button type="submit" aria-label="Fechar"
+                    class="rounded-full bg-white px-3 py-1 text-2xl text-gray-700 shadow">
+                    &times;
+                </button>
+            </form>
+
+            <img id="modal-produto-imagem" alt=""
+                class="h-64 w-full bg-gray-50 object-contain sm:h-full">
+
+            <div class="flex flex-col p-6">
+                <h2 id="modal-produto-nome" class="text-2xl font-bold text-gray-900"></h2>
+                <p id="modal-produto-descricao" class="mt-4 text-base text-gray-600"></p>
+                <p id="modal-produto-preco" class="mt-auto pt-6 text-xl font-semibold text-gray-900"></p>
+            </div>
+        </div>
+    </dialog>
     <footer class="mt-20 w-full bg-marrom-cafe px-4 py-4 text-white">
         <p class="text-xs">
             team cafeína @ 2026 - Centro Universitário Senac Santo Amaro
         </p>
     </footer>
+    <script>
+    const modalProduto = document.getElementById('modal-produto');
+    const imagemModal = document.getElementById('modal-produto-imagem');
+    const nomeModal = document.getElementById('modal-produto-nome');
+    const descricaoModal = document.getElementById('modal-produto-descricao');
+    const precoModal = document.getElementById('modal-produto-preco');
+
+    document.querySelectorAll('[data-produto-modal]').forEach((card) => {
+        const abrirModal = () => {
+            nomeModal.textContent = card.dataset.nome;
+            descricaoModal.textContent = card.dataset.descricao;
+            precoModal.textContent = card.dataset.preco;
+            imagemModal.src = card.dataset.imagem;
+            imagemModal.alt = `Imagem de ${card.dataset.nome}`;
+
+            modalProduto.showModal();
+        };
+
+        card.addEventListener('click', abrirModal);
+
+        card.addEventListener('keydown', (evento) => {
+            if (evento.key === 'Enter' || evento.key === ' ') {
+                evento.preventDefault();
+                abrirModal();
+            }
+        });
+    });
+
+    modalProduto.addEventListener('click', (evento) => {
+        if (evento.target === modalProduto) {
+            modalProduto.close();
+        }
+    });
+</script>
 </body>
 
 </html>
