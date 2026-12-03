@@ -48,17 +48,20 @@ foreach ($produtos as $produto) {
         </nav>
     </header>
 
-    <section class="mx-auto -mt-20 h-32 w-[90%] max-w-5xl rounded-[10px] bg-verde-musgo sm:h-48 bg-linear-to-b from-verde-musgo to-black/40 border-4 border-bege-branco"></section>
+    <section class="relative mx-auto -mt-20 h-32 w-[90%] max-w-5xl overflow-hidden rounded-[10px] border-4 border-bege-branco bg-verde-musgo sm:h-48">
+        <img src="../assets/images/fundo-kombi.png" alt="Image Kombi de" class="h-full w-full object-cover">
+        <div class="absolute inset-0 bg-linear-to-b from-transparent to-black/40"></div>
+    </section>
 
-    <div class="pl-4 sm:pl-12 -mt-8 sm:-mt-6 mx-auto flex w-[90%] max-w-5xl items-end gap-4">
-        <div class="h-16 w-16 shrink-0 border-5 border-bege-branco bg-verde-musgo sm:h-24 sm:w-24 rounded-md overflow-hidden">
-            <img src="../assets/images/kombi-logo.png" alt="Logo Kombi Coffee" class="h-full w-full object-contain">
+    <div class="relative pl-4 sm:pl-12 -mt-8 sm:-mt-10 mx-auto flex w-[90%] max-w-5xl items-end gap-10">
+        <div class="h-16 w-16 shrink-0 border-5 border-bege-branco bg-verde-musgo sm:h-32 sm:w-32 rounded-md overflow-hidden">
+            <img src="../assets/images/coffee-novo-natal.png" alt="Logo Kombi Coffee" class="h-full w-full object-contain">
         </div>
-        <div class="pb-2 sm:pb-0 sm:-mb-1 flex flex-col gap-1 sm:gap-2">
+        <div class="pb-2 sm:pb-4 sm:-mb-2 flex flex-col gap-1 sm:gap-2">
             <h1 class="text-2xl sm:text-4xl whitespace-nowrap font-bold text-black">KOMBI Cardápio</h1>
-            <div class="hidden sm:flex gap-6">
-                <p class="text-sm font-bold text-terracota">Fechado, abrimos amanhã às 9:00</p>
-                <p class="text-xs text-gray-500">São Paulo - SP</p>
+            <div class="hidden sm:flex items-center gap-19">
+                <p class="text-xs font-bold text-terracota">Fechado, abrimos amanhã às 9:00</p>
+                <p class="text-sm text-gray-500">São Paulo - SP</p>
             </div>
         </div>
     </div>
