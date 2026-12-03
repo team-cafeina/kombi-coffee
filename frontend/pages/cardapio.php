@@ -44,16 +44,16 @@ $avisoSucesso = get_flash('success');
         <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-24 gap-y-2 px-4 py-4">
 
             <a href="../index.php" aria-current="page"
-                class="flex items-center gap-3 rounded-lg bg-white px-3 py-1 text-base font-bold text-marrom-cafe">
-                <img src="../assets/images/inicio.png" alt="logo de início" class="h-5 w-5 object-contain">
+                class="group flex items-center gap-3 rounded-lg bg-white px-3 py-1 text-base font-bold text-marrom-cafe transition duration-200 ease-out hover:-translate-y-2">
+                <img src="../assets/images/inicio.png" alt="logo de início" class="h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110">
                 <span>Início</span>
             </a>
-            <a href="#oferta" class="flex items-center gap-3 px-3 py-2 text-base font-bold  text-white">
-                <img src="../assets/images/oferta.png" alt="logo de oferta" class="h-5 w-5 object-contain">
+            <a href="#oferta" class="group flex items-center gap-3 px-3 py-2 text-base font-bold  text-white transition duration-200 ease-out hover:-translate-y-2">
+                <img src="../assets/images/oferta.png" alt="logo de oferta" class="h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110">
                 <span>Oferta</span>
             </a>
-            <a href="#pedidos" class="flex items-center gap-3 px-4 py-2.5 text-base font-bold text-white">
-                <img src="../assets/images/sacola-mini.png" alt="logo de pedidos" class="h-5 w-5 object-contain">
+            <a href="#pedidos" class="group flex items-center gap-3 px-4 py-2.5 text-base font-bold text-white transition duration-200 ease-out hover:-translate-y-2">
+                <img src="../assets/images/sacola-mini.png" alt="logo de pedidos" class="h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110">
                 <span>Pedidos</span>
             </a>
 
@@ -66,8 +66,8 @@ $avisoSucesso = get_flash('success');
     </section>
 
     <div class="relative pl-4 sm:pl-12 -mt-8 sm:-mt-10 mx-auto flex w-[90%] max-w-5xl items-end gap-10">
-        <div class="h-16 w-16 shrink-0 border-5 border-bege-branco bg-verde-musgo sm:h-32 sm:w-32 rounded-md overflow-hidden">
-            <img src="../assets/images/coffee-novo-natal.png" alt="Logo Kombi Coffee" class="h-full w-full object-contain">
+        <div class="group h-16 w-16 shrink-0 border-5 border-bege-branco bg-verde-musgo sm:h-32 sm:w-32 rounded-md overflow-hidden">
+            <img src="../assets/images/coffee-novo-natal.png" alt="Logo Kombi Coffee" class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110">
         </div>
         <div class="pb-2 sm:pb-4 sm:-mb-2 flex flex-col gap-1 sm:gap-2">
             <h1 class="text-2xl sm:text-4xl whitespace-nowrap font-bold text-black">KOMBI Cardápio</h1>
@@ -86,7 +86,7 @@ $avisoSucesso = get_flash('success');
                 <h2 class="text-xl font-bold text-terracota">Especial de Natal</h2>
                 <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
 
-                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm">
+                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md">
                         <div class="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-200">
                             <img src="../assets/images/kit-presente.png" alt="Kit Presente - KOMBI Christmas" class="h-full w-full object-cover">
                             <img src="../assets/images/presente.png" alt="" class="absolute right-2 top-2 h-6 w-6">
@@ -98,7 +98,7 @@ $avisoSucesso = get_flash('success');
                         </div>
                     </div>
 
-                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm">
+                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md">
                         <div class="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-200">
                             <img src="../assets/images/torta-morango.png" alt="KOMBI Strawberry Pie" class="h-full w-full object-cover">
                             <img src="../assets/images/presente.png" alt="" class="absolute right-2 top-2 h-6 w-6">
@@ -110,7 +110,7 @@ $avisoSucesso = get_flash('success');
                         </div>
                     </div>
 
-                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm">
+                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md">
                         <div class="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-200">
                             <img src="../assets/images/avela-caramelo.png" alt="Avelã Caramelo Latte" class="h-full w-full object-cover">
                             <span class="absolute bottom-2 right-2 rounded-sm bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold text-white">-20%</span>
@@ -131,7 +131,7 @@ $avisoSucesso = get_flash('success');
             <section class="mt-6">
                 <h2 class="text-xl font-bold text-verde-musgo">Oferta!</h2>
 
-                <article class="mt-2 flex min-h-[138px] w-full max-w-[395px] items-stretch gap-2 rounded-lg border border-gray-200 bg-white p-2 shadow-sm">
+                <article class="mt-2 flex min-h-[138px] w-full max-w-[395px] items-stretch gap-2 rounded-lg border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md">
                     <div class="flex min-w-0 flex-1 flex-col">
                         <h3 class="text-sm font-semibold text-gray-700">Christmas Breakfast</h3>
 
@@ -163,7 +163,7 @@ $avisoSucesso = get_flash('success');
 
                     <div class="flex flex-col gap-3">
                         <?php foreach ($bebidas as $produto): ?>
-                            <div class="flex h-28 items-center gap-3 overflow-hidden rounded-md border border-gray-200 bg-white p-2 shadow-sm">
+                            <div class="flex h-28 items-center gap-3 overflow-hidden rounded-md border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md">
                                 <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
                                     <h3 class="truncate text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
                                     <p class="line-clamp-2 text-xs text-gray-500"><?= e($produto['descricao'] ?? '') ?></p>
@@ -187,7 +187,7 @@ $avisoSucesso = get_flash('success');
 
                     <div class="flex flex-col gap-3">
                         <?php foreach ($comidas as $produto): ?>
-                            <div class="flex h-28 items-center overflow-hidden gap-3 rounded-md border border-gray-200 bg-white p-2 shadow-sm">
+                            <div class="flex h-28 items-center overflow-hidden gap-3 rounded-md border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md">
                                 <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
                                     <h3 class="truncate text-sm font-medium text-gray-800"><?= e($produto['nome']) ?></h3>
                                     <p class="text-xs line-clamp-2 text-gray-500"><?= e($produto['descricao'] ?? '') ?></p>
@@ -235,7 +235,11 @@ $avisoSucesso = get_flash('success');
 
         </aside>
     </div>
-
+    <footer class="mt-20 w-full bg-marrom-cafe px-4 py-4 text-white">
+        <p class="text-xs">
+            team cafeína @ 2026 - Centro Universitário Senac Santo Amaro
+        </p>
+    </footer>
 </body>
 
 </html>
