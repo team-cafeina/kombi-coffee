@@ -52,10 +52,6 @@ $avisoSucesso = get_flash('success');
                 <img src="../assets/images/oferta.png" alt="logo de oferta" class="h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110">
                 <span>Ofertas</span>
             </a>
-            <a href="#pedidos" class="group flex items-center gap-3 px-4 py-2.5 text-base font-bold text-white transition duration-200 ease-out hover:-translate-y-2">
-                <img src="../assets/images/sacola-mini.png" alt="logo de pedidos" class="h-5 w-5 object-contain transition-transform duration-200 group-hover:scale-110">
-                <span>Pedidos</span>
-            </a>
 
         </nav>
     </header>
@@ -65,26 +61,42 @@ $avisoSucesso = get_flash('success');
         <div class="absolute inset-0 bg-linear-to-b from-transparent to-black/40"></div>
     </section>
 
-    <div class="relative pl-4 sm:pl-12 -mt-8 sm:-mt-10 mx-auto flex w-[90%] max-w-5xl items-end gap-10">
-        <div class="group h-16 w-16 shrink-0 border-5 border-bege-branco bg-verde-musgo sm:h-32 sm:w-32 rounded-md overflow-hidden">
-            <img src="../assets/images/coffee-novo-natal.png" alt="Logo Kombi Coffee" class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110">
-        </div>
-        <div class="pb-2 sm:pb-4 sm:-mb-2 flex flex-col gap-1 sm:gap-2">
-            <h1 class="text-2xl sm:text-4xl whitespace-nowrap font-bold text-black">KOMBI Cardápio</h1>
-            <div class="hidden sm:flex items-center gap-19">
-                <p class="text-xs font-bold text-terracota">Fechado, abrimos amanhã às 9:00</p>
-                <p class="text-sm text-gray-500">São Paulo - SP</p>
+    <div class="relative mx-auto -mt-8 grid w-[90%] max-w-5xl grid-cols-1 items-start gap-4 sm:-mt-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-6">
+        <div class="flex items-end gap-4 pl-4 sm:gap-10 sm:pl-12">
+            <div class="group h-16 w-16 shrink-0 overflow-hidden rounded-md border-5 border-bege-branco bg-verde-musgo sm:h-32 sm:w-32">
+                <img src="../assets/images/coffee-novo-natal.png" alt="Logo Kombi Coffee" class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110">
+            </div>
+
+            <div class="flex flex-col gap-1 pb-2 sm:-mb-2 sm:gap-2 sm:pb-4">
+                <h1 class="whitespace-nowrap text-2xl font-bold text-black sm:text-4xl">KOMBI Cardápio</h1>
+                <div class="hidden items-center gap-19 sm:flex">
+                    <p class="text-xs font-bold text-terracota">Fechado, abrimos amanhã às 9:00</p>
+                    <p class="text-sm text-gray-500">São Paulo - SP</p>
+                </div>
             </div>
         </div>
+
+        <!-- Programa de Fidelidade Cashback -->
+
+        <aside class="w-full max-w-sm rounded-md border border-gray-200 bg-white p-3 shadow-sm lg:mt-10 lg:max-w-none">
+            <div class="flex items-center gap-2">
+                <img src="../assets/images/presente.png" alt="Ícone de presente" class="h-9 w-9 shrink-0 object-contain">
+                <h2 class="text-sm font-bold text-gray-900">Programa de Fidelidade Cashback 🤑</h2>
+            </div>
+            <p class="mt-2 text-sm text-gray-700">Receba <strong>5% de cashback</strong> em cada pedido e use o saldo como desconto nas próximas compras.</p>
+            <p class="mt-2 text-sm text-gray-700">Cada saldo tem validade de <strong>30</strong> dias.</p>
+        </aside>
     </div>
 
-    <div class="mx-auto mt-10 grid w-[90%] max-w-5xl grid-cols-1 gap-4 lg:grid-cols-3">
-        <main class="min-w-0 lg:col-span-2">
-            <input type="search" placeholder="Busque por um produto" class="mb-4 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-xs text-gray-700 placeholder:text-gray-400 focus:border-marrom-cafe focus:outline-none sm:w-56">
+     <!-- Seção de busca de produtos -->
+
+    <div class="relative z-10 mb-4 w-full rounded-md border border-gray-200 mx-auto -mt-10 w-[90%] max-w-5xl">
+        <main class="min-w-0">
+            <input type="search" id="busca-produto" placeholder="Busque por um produto" class="mb-4 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-xs text-gray-700 placeholder:text-gray-400 focus:border-marrom-cafe focus:outline-none sm:w-56">
 
             <section class="-mt-1">
                 <h2 class="text-xl font-bold text-terracota">Especial de Natal</h2>
-                <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div class="mt-3 grid grid-cols-4 gap-3 ">
 
                     <!--Primeiro card - Kit Presente  -->
 
@@ -152,6 +164,35 @@ $avisoSucesso = get_flash('success');
                         </div>
                     </div>
 
+                    <!-- Quarto card - Cesta de Natal KOMBI -->
+
+                    <div class="flex flex-col rounded-md border border-gray-200 bg-white p-1.5 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md"
+                        role="button"
+                        tabindex="0"
+                        data-produto-modal
+                        data-nome="Cesta de Natal KOMBI"
+                        data-descricao="10 cookies artesanais, uma caneca exclusiva e uma pelúcia natalina do mascote KOMBI."
+                        data-preco="249,90"
+                        data-imagem="../assets/images/cesta-pelucia.jpg">
+                        <div class="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-gray-200">
+                            <img
+                                src="../assets/images/cesta-pelucia.jpg"
+                                alt="Cesta de Natal KOMBI com cookies, caneca e pelúcia do mascote"
+                                class="h-full w-full object-cover">
+                            <img src="../assets/images/presente.png" alt="" class="absolute right-2 top-2 h-6 w-6">
+                        </div>
+
+                        <div class="flex flex-1 flex-col px-1.5 pb-1.5">
+                            <div>
+                                <h3 class="mt-2 text-sm font-medium text-gray-800">Cesta de Natal KOMBI</h3>
+                            </div>
+
+                            <p class="mt-2 text-xs text-gray-500">
+                                10 cookies artesanais, uma caneca exclusiva e uma pelúcia natalina do mascote KOMBI.
+                            </p>
+                            <p class="mt-auto pt-4 text-sm text-gray-900">R$ 249,90</p>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -161,13 +202,13 @@ $avisoSucesso = get_flash('success');
                 <h2 class="text-xl font-bold text-verde-musgo">Oferta!</h2>
 
                 <article class="mt-2 flex min-h-[138px] w-full max-w-[395px] items-stretch gap-2 rounded-lg border border-gray-200 bg-white p-2 shadow-sm transition duration-200 ease-out hover:-translate-y-1 hover:shadow-md"
-                 role=" button"
-                        tabindex="0"
-                        data-produto-modal
-                        data-nome="Christmas Breakfast"
-                        data-descricao="2 cappuccinos, 1 torta de frango e um cookie"
-                        data-preco="de R$90,00 por R$75,00"
-                        data-imagem="../assets/images/cafezao.png">
+                    role=" button"
+                    tabindex="0"
+                    data-produto-modal
+                    data-nome="Christmas Breakfast"
+                    data-descricao="2 cappuccinos, 1 torta de frango e um cookie"
+                    data-preco="de R$90,00 por R$75,00"
+                    data-imagem="../assets/images/cafezao.png">
                     <div class="flex min-w-0 flex-1 flex-col">
                         <h3 class="text-sm font-semibold text-gray-700">Christmas Breakfast</h3>
 
@@ -262,32 +303,10 @@ $avisoSucesso = get_flash('success');
                             </div>
                         <?php endforeach; ?>
                     </div>
-
                 </div>
-            </section>
-        </main>
-        <aside class="flex min-w-0 flex-col gap-3 lg:-mt-22">
-            <div class="rounded-md border border-gray-200 bg-white p-3 shadow-sm">
-                <div class="flex items-center gap-2">
-                    <img src="../assets/images/presente.png" alt="ícone de presente" class="h-9 w-9 shrink-0 object-contain">
-                    <h2 class="text-sm font-bold text-gray-900">Programa de Fidelidade Cashback 🤑</h2>
-                </div>
-                <p class="mt-2 text-sm text-gray-700">Receba <strong>5% de cashback</strong> em cada pedido e use o saldo como desconto nas próximas compras.</p>
-                <p class="mt-2 text-sm text-gray-700">Cada saldo tem validade de <strong>30</strong> dias</p>
-            </div>
-
-            <div class="overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm">
-                <div class="flex min-h-80 flex-col items-center justify-center gap-3 bg-gray-50 text-gray-400">
-                    <img src="../assets/images/sacola.png" alt="image-sacola" class="h-10 w-10 object-contain">
-                    <h2 class="font-bold">Sacola vazia</h2>
-                </div>
-                <div class="border-t border-gray-200 p-4">
-                    <button type="button" disabled class="w-full rounded-md bg-terracota/50 px-4 py-3 text-sm font-semibold text-white">Continuar
-                    </button>
-                </div>
-            </div>
-
-        </aside>
+    </div>
+    </section>
+    </main>
     </div>
     <dialog id="modal-produto"
         class="m-auto w-[90%] max-w-3xl overflow-hidden rounded-2xl border-0 bg-white p-0 shadow-xl backdrop:bg-black/60">
@@ -321,6 +340,18 @@ $avisoSucesso = get_flash('success');
         const nomeModal = document.getElementById('modal-produto-nome');
         const descricaoModal = document.getElementById('modal-produto-descricao');
         const precoModal = document.getElementById('modal-produto-preco');
+
+        const campoBuscaProduto = document.getElementById('busca-produto');
+        const cardsProdutos = document.querySelectorAll('[data-produto-modal]');
+
+        campoBuscaProduto.addEventListener('input', () => {
+            const termo = campoBuscaProduto.value.trim().toLowerCase();
+
+            cardsProdutos.forEach((card) => {
+                const textoCard = card.textContent.toLowerCase();
+                card.style.display = textoCard.includes(termo) ? '' : 'none';
+            });
+        });
 
         document.querySelectorAll('[data-produto-modal]').forEach((card) => {
             const abrirModal = () => {
