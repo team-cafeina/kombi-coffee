@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./assets/styles/tailwind-output.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Produto | KOMBI coffee</title>
+</head>
+
+<body class="bg-[#FFFFF5] text-[#51392E] font-[Poppins] min-h-screen">
+
+    <main class="max-w-6xl mx-auto px-6 md:px-10 py-10 md:py-12">
+
+        <section id="detalhes-produto"
+            class="grid grid-cols-1 md:grid-cols-[60px_minmax(250px,420px)_minmax(260px,1fr)] gap-5 md:gap-6">
+
+            <div id="miniaturas"
+                class="flex flex-row md:flex-col gap-3 order-2 md:order-1">
+            </div>
+
+            <div class="bg-white w-full aspect-square flex items-center justify-center overflow-hidden order-1 md:order-2">
+
+                <img
+                    id="imagem-produto"
+                    src=""
+                    alt=""
+                    class="w-full h-full object-contain p-3">
+
+            </div>
+
+            <div class="flex flex-col gap-5 md:pl-5 order-3">
+
+                <div>
+                    <p class="text-xs uppercase tracking-[0.2em] text-[#9A8B7D] mb-3">
+                        KOMBI STYLE
+                    </p>
+
+                    <h1 id="nome-produto"
+                        class="text-2xl md:text-3xl font-semibold">
+                    </h1>
+                </div>
+
+                <div id="area-precos" class="space-y-1">
+
+                    <p id="preco-antigo"
+                        class="text-base text-[#E35336] line-through">
+                    </p>
+
+                    <p id="preco-produto"
+                        class="text-2xl font-semibold text-[#718B42]">
+                    </p>
+
+                    <p id="parcelamento"
+                        class="text-sm text-[#A7B58A]">
+                    </p>
+
+                </div>
+
+                <div id="area-cores">
+
+                    <p id="nome-cor"
+                        class="text-base text-[#888888] mb-3">
+                    </p>
+
+                    <div id="cores-produto" class="flex gap-3">
+                    </div>
+
+                </div>
+
+                <div id="area-tamanhos">
+
+                    <p class="text-base text-[#888888] mb-3">
+                        Tamanho:
+                    </p>
+
+                    <div id="tamanhos-produto" class="flex gap-3">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="md:col-span-3 order-4 mt-10 md:mt-16 border-t border-[#E9E5D8] pt-7">
+
+                <h2 class="text-lg font-semibold mb-2">
+                    descrição
+                </h2>
+
+                <p id="descricao-produto"
+                    class="text-sm text-[#888888] leading-relaxed">
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="./assets/js/produto.js"></script>
+
+</body>
+</html>
