@@ -99,6 +99,8 @@ CREATE TABLE IF NOT EXISTS clientes (
 CREATE TABLE IF NOT EXISTS pedidos (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     cliente_id INT UNSIGNED NOT NULL,
+    nome_cliente VARCHAR(120) NULL,
+    telefone_cliente VARCHAR(30) NULL,
     status ENUM('recebido', 'em_preparo', 'pronto', 'entregue', 'cancelado')
         NOT NULL DEFAULT 'recebido',
     total DECIMAL(10,2) NOT NULL DEFAULT 0,

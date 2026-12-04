@@ -18,9 +18,7 @@ final class Pedido
         'cancelado' => 'Cancelado',
     ];
 
-    public function __construct(private PDO $pdo)
-    {
-    }
+    public function __construct(private PDO $pdo) {}
 
     /**
      * Cria o pedido com seus itens e dá a baixa no estoque.
@@ -29,6 +27,8 @@ final class Pedido
      */
     public function criar(
         int $clienteId,
+        string $nomeCliente,
+        string $telefoneCliente,
         array $itens,
         ?string $observacoes,
         MovimentoEstoque $movimentos
@@ -46,11 +46,16 @@ final class Pedido
 
         try {
             $stmt = $this->pdo->prepare(
-                'INSERT INTO pedidos (cliente_id, status, total, observacoes)
-                 VALUES (:cliente_id, :status, :total, :observacoes)'
+                'INSERT INTO pedidos
+        (cliente_id, nome_cliente, telefone_cliente, status, total, observacoes)
+     VALUES
+        (:cliente_id, :nome_cliente, :telefone_cliente, :status, :total, :observacoes)'
             );
+
             $stmt->execute([
                 'cliente_id' => $clienteId,
+                'nome_cliente' => $nomeCliente,
+                'telefone_cliente' => $telefoneCliente,
                 'status' => 'recebido',
                 'total' => $total,
                 'observacoes' => $observacoes !== '' ? $observacoes : null,
@@ -102,7 +107,8 @@ final class Pedido
     public function listar(): array
     {
         $sql = 'SELECT p.id, p.status, p.total, p.observacoes, p.created_at,
-                       c.nome AS cliente, c.telefone,
+                       COALESCE(p.nome_cliente, c.nome) AS cliente,
+COALESCE(p.telefone_cliente, c.telefone) AS telefone,
                        (SELECT COUNT(*) FROM pedidos_itens i
                         WHERE i.pedido_id = p.id) AS total_itens
                 FROM pedidos p
@@ -114,7 +120,10 @@ final class Pedido
 
     public function find(int $id): ?array
     {
-        $sql = 'SELECT p.*, c.nome AS cliente, c.telefone, c.email, c.endereco
+        $sql = 'SELECT p.*,
+               COALESCE(p.nome_cliente, c.nome) AS cliente,
+               COALESCE(p.telefone_cliente, c.telefone) AS telefone,
+               c.email, c.endereco
                 FROM pedidos p
                 INNER JOIN clientes c ON c.id = p.cliente_id
                 WHERE p.id = :id
