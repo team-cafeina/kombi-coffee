@@ -10,9 +10,7 @@ declare(strict_types=1);
  */
 final class Cliente
 {
-    public function __construct(private PDO $pdo)
-    {
-    }
+    public function __construct(private PDO $pdo) {}
 
     /**
      * Busca um cliente pelo telefone (forma prática de reaproveitar o cadastro).
