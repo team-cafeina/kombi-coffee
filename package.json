@@ -1,0 +1,29 @@
+{
+  "name": "kombi-coffee",
+  "version": "1.0.0",
+  "description": "> Repositório-base da disciplina para iniciar o Projeto Integrador utilizando **PHP puro, MySQL, phpMyAdmin, HTML, CSS, JavaScript, Bootstrap, XAMPP, Git e GitHub**.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+  "dev": "tailwindcss -i ./frontend/assets/styles/app.css -o ./frontend/assets/styles/app-output.css --watch",
+  "build": "tailwindcss -i ./frontend/assets/styles/app.css -o ./frontend/assets/styles/app-output.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/team-cafeina/kombi-coffee.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/team-cafeina/kombi-coffee/issues"
+  },
+  "homepage": "https://github.com/team-cafeina/kombi-coffee#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
