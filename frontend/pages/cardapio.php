@@ -38,6 +38,8 @@ $avisoSucesso = get_flash('success');
     <link rel="stylesheet" href="../assets/styles/app-output.css">
 </head>
 
+<!-- Corpo da página -->
+
 <body class="bg-bege-branco font-[family-name:'Rubik',_sans-serif]">
     <header class="w-full bg-marrom-cafe pb-20 sm:pb-20">
 
@@ -56,10 +58,14 @@ $avisoSucesso = get_flash('success');
         </nav>
     </header>
 
+    <!-- Seção de banner, imagem da kombi de fundo -->
+
     <section class="relative mx-auto -mt-20 h-32 w-[90%] max-w-5xl overflow-hidden rounded-[10px] border-4 border-bege-branco bg-verde-musgo sm:h-48">
         <img src="../assets/images/fundo-kombi.png" alt="Image Kombi de" class="h-full w-full object-cover">
         <div class="absolute inset-0 bg-linear-to-b from-transparent to-black/40"></div>
     </section>
+
+    <!-- Seção de informações do cardápio e programa de fidelidade -->
 
     <div class="relative mx-auto -mt-8 grid w-[90%] max-w-5xl grid-cols-1 items-start gap-4 sm:-mt-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-6">
         <div class="flex items-end gap-4 pl-4 sm:gap-10 sm:pl-12">
@@ -88,7 +94,7 @@ $avisoSucesso = get_flash('success');
         </aside>
     </div>
 
-     <!-- Seção de busca de produtos -->
+    <!-- Seção de busca de produtos -->
 
     <div class="relative z-10 mb-4 w-full rounded-md border border-gray-200 mx-auto -mt-10 w-[90%] max-w-5xl">
         <main class="min-w-0">
@@ -329,11 +335,17 @@ $avisoSucesso = get_flash('success');
             </div>
         </div>
     </dialog>
+
+    <!-- Seção de rodapé -->
+
     <footer class="mt-20 w-full bg-marrom-cafe px-4 py-4 text-white">
         <p class="text-xs">
             team cafeína @ 2026 - Centro Universitário Senac Santo Amaro
         </p>
     </footer>
+
+    <!-- Script para abrir o modal do produto e buscar produtos -->
+
     <script>
         const modalProduto = document.getElementById('modal-produto');
         const imagemModal = document.getElementById('modal-produto-imagem');
