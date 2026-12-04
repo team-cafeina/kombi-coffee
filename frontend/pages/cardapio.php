@@ -416,7 +416,6 @@ $avisoSucesso = get_flash('success');
                         requestAnimationFrame(rolar);
                     }
                 }
-
                 requestAnimationFrame(rolar);
             });
         }
