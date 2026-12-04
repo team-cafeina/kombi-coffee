@@ -1,308 +1,542 @@
+<?php
 
+declare(strict_types=1); ?>
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" style="scroll-behavior: smooth;">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="./assets/styles/tailwind-output.css">
-    <link rel="stylesheet" href="./assets/styles/style.css">
+    <link rel="stylesheet" href="../assets/styles/tailwind-output.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <title>KOMBI coffee</title>
 </head>
 
-<body>
-    <header>
-        <div class="logo">
-            <h1><span>KOMBI</span>coffee</h1>
-        </div>
+<body class="bg-[#F8F8D9] font-['Poppins'] text-[#8D4805]">
 
-        <nav>
-            <a href="#produtos">Produtos</a>
-            <a href="pages/cardapio.php">Cardápio</a>
-            <a href="#historia">História</a>
-            <a href="#localidade">Localidade</a>
-            <a href="#franqueado">Quer ser um franqueado?</a>
-        </nav>
+    <!-- HEADER -->
+    <header class="w-full bg-[#F8F8D9] px-6 md:px-12 py-8">
 
-        <div class="mascote">
-            <img src="./assets/images/KOMBI (2) 2.png" alt="Mascote KOMBIcoffee">
+        <div class="relative mx-auto flex w-full max-w-7xl items-center justify-center">
+
+            <nav class="flex flex-wrap items-center justify-center gap-5 text-sm text-[#8D4805]" style="column-gap: 56px;">
+
+                <a href="#produtos" class="hover:text-[#E35336] transition">Produtos</a>
+                <a href="#cardapio" class="hover:text-[#E35336] transition">Cardápio</a>
+                <a href="#historia" class="hover:text-[#E35336] transition">História</a>
+                <a href="#localidade" class="hover:text-[#E35336] transition">Localidade</a>
+                <a href="#franqueado" class="hover:text-[#E35336] transition">Quer ser um franqueado?</a>
+
+            </nav>
+
+            <div class="absolute right-0 hidden h-16 w-16 shrink-0 md:block" style="right: 0;">
+
+                <img
+                    src="../assets/images/KOMBI (2) 2.png"
+                    alt="Mascote KOMBI coffee"
+                    class="w-full h-full object-contain">
+
+            </div>
+
         </div>
 
     </header>
 
+
     <main>
 
-        <section class="banner" id="inicio">
+        <section id="inicio" class="w-full overflow-hidden">
 
-            <div class="slider">
-                <img src="./assets/images/banner1.png" alt="Banner 1">
-                <img src="./assets/images/kombi kd.png" alt="Banner 2">
-                <img src="./assets/images/banner3.png" alt="Banner 3">
-                <img src="./assets/images/kombii.png" alt="Banner 4">
-                <img src="./assets/images/banner5.png" alt="Banner 5">
-            </div>
+            <div class="slider relative w-full h-[300px] md:h-[550px] overflow-hidden">
 
-        </section>
+                <img
+                    src="../assets/images/banner1.png"
+                    alt="Banner KOMBI coffee"
+                    class="absolute inset-0 w-full h-full object-cover">
 
-        <section class="galeria">
+                <img
+                    src="../assets/images/kombi kd.png"
+                    alt="KOMBI coffee"
+                    class="absolute inset-0 w-full h-full object-cover">
 
-            <div class="texto-kombi">
-                <p>
-                    Mais do que servir café, nós criamos uma atmosfera.
-                    Nosso espaço combina a estética acolhedora das décadas
-                    passadas — tons terrosos, luzes quentes e com a
-                    praticidade que o seu dia pede.
-                </p>
-            </div>
+                <img
+                    src="../assets/images/banner3.png"
+                    alt="Banner KOMBI coffee"
+                    class="absolute inset-0 w-full h-full object-cover">
 
-            <div class="galeria-kombi">
-                <img src="./assets/images/Rectangle 115.png" alt="">
-                <img src="./assets/images/Rectangle 116.png" alt="">
-                <img src="./assets/images/Rectangle 118.png" alt="">
-                <img src="./assets/images/Rectangle 119 (1).png" alt="">
-                <img src="./assets/images/Rectangle 117.png" alt="">
-            </div>
+                <img
+                    src="../assets/images/kombii.png"
+                    alt="KOMBI coffee"
+                    class="absolute inset-0 w-full h-full object-cover">
 
-        </section>
-
-        <section class="style" id="produtos">
-
-            <h2>kombi <span>style</span></h2>
-
-            <div class="produtos">
-
-                <figure>
-                    <img src="assets/images/17 3.png" alt="Bolsas">
-                </figure>
-
-                <figure>
-                    <img src="assets/images/19 3.png" alt="Boné">
-                </figure>
-
-                <figure>
-                    <img src="assets/images/22 3.png" alt="Camiseta">
-                </figure>
-
-                <figure>
-                    <img src="assets/images/27 1.png" alt="Canecas">
-                </figure>
-
-                <figure>
-                    <img src="assets/images/32 3.png" alt="Camisetas baby look">
-                </figure>
+                <img
+                    src="../assets/images/banner5.png"
+                    alt="Banner KOMBI coffee"
+                    class="absolute inset-0 w-full h-full object-cover">
 
             </div>
 
         </section>
+        <section class="bg-[#F8F8D9] py-16 md:py-24 pb-0">
 
-<section id="cardapio"
-    class="relative flex min-h-[320px] w-full items-center justify-center overflow-hidden border-b-2 border-[#F8F8D9] px-6 py-16">
+            <div class="w-full mx-auto">
 
-    <img
-        src="./assets/images/Rectangle 115 (1).png"
-        alt="Kombi da KOMBIcoffee"
-        class="absolute inset-0 h-full w-full object-cover"
-    >
+                <div class="max-w-7xl mx-auto text-center mb-12 px-6">
 
-    <div class="absolute inset-0 bg-[#F8F8D9]/65"></div>
+                    <p class="text-[#8D4805] text-base md:text-lg leading-8 font-light">
 
-    <div class="relative z-10 flex flex-col items-center gap-6 text-center">
+                        Mais do que servir café, nós criamos uma atmosfera.
+                        Nosso espaço combina a estética acolhedora das décadas
+                        passadas — tons terrosos, luzes quentes e com a
+                        praticidade que o seu dia pede.
 
-        <h2 class="text-[30px] font-medium text-[#E35336] md:text-[40px]">
-            acesse o nosso cardápio
-        </h2>
+                    </p>
 
-        <a
-            href="pages/cardapio.php"
-            class="flex h-11 w-36 items-center justify-center rounded-full bg-[#E35336] text-sm text-white transition duration-300 hover:scale-105 hover:bg-[#8D4805]"
-        >
-            Acesse
-        </a>
-
-    </div>
-</section>
-
-<section id="historia" class="w-full bg-[#F8F8D9] px-8 py-20 md:px-16">
-
-    <h2 class="mb-14 text-center text-[30px] font-medium text-[#8D4805] md:text-[36px]">
-        a história por trás da xícara
-    </h2>
-
-    <div class="mx-auto grid max-w-[1100px] grid-cols-1 items-center gap-10 md:grid-cols-[380px_1fr] md:gap-16">
-
-        <img
-            src="./assets/images/Rectangle 112.png"
-            alt="História da fundadora"
-            class="block h-[280px] w-full object-cover"
-        >
-
-        <p class="text-justify text-[16px] leading-[1.8] text-[#8D4805] md:text-[18px]">
-            A nossa cafeteria nasceu de um sonho de infância
-            e de uma homenagem cheia de carinho. Fundada por
-            Sophia Vergara que cresceu vendo o pai transformar
-            a paixão pelo café.
-        </p>
-
-    </div>
-
-    <div class="mx-auto mt-14 max-w-[1100px]">
-
-        <p class="text-justify text-[16px] leading-[1.8] text-[#8D4805] md:text-[18px]">
-            "Quando decidi abrir este espaço em 2018, sabia que não
-            seria apenas um negócio, mas uma forma de honrar os
-            ensinamentos do meu pai e a arte de acolher pessoas.
-            Unimos a nostalgia dos anos 70 com processos modernos
-            para que cada cliente sinta que este lugar também é
-            um pouco seu."
-        </p>
-
-        <p class="mt-4 text-[16px] font-semibold italic text-[#8D4805] underline">
-            — Sophia Vergara, Fundadora
-        </p>
-
-    </div>
-
-</section>
-
-<section class="localidade" id="localidade">
-
-    <div class="localidade-conteudo">
-
-        <div class="localidade-imagem">
-            <img src="./assets/images/banner4.png" alt="Fachada da KOMBIcoffee">
-
-            <p>Avenida Não Sei Oque, 112 - São Paulo, SP</p>
-        </div>
-
-        <div class="localidade-texto">
-            <h2>localidade</h2>
-
-            <p>
-                Um espaço pensado para você dar uma pausa no dia,
-                encontrar amigos ou trabalhar com um bom café ao lado.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<section class="franqueado" id="franqueado">
-
-    <div class="franqueado-texto">
-
-        <h2>
-            quer ser um<br>
-            franqueado?
-        </h2>
-
-        <p>
-            Na KOMBI Coffee, tradição e inovação caminham juntas.
-            Procuramos parceiros com visão de futuro, dedicados a
-            construir relacionamentos e a levar nossa paixão pelo
-            café e pelo bem-receber para novas cidades.
-        </p>
-
-    </div>
+                </div>
 
 
-    <form class="form-franqueado">
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-0 w-full">
 
-        <div class="campo">
-            <label for="nome">nome</label>
-            <input
-                type="text"
-                id="nome"
-                name="nome"
-                placeholder="digite seu nome"
-                required
-            >
-        </div>
+                    <img
+                        src="../assets/images/Rectangle 115.png"
+                        alt="Ambiente KOMBI coffee"
+                        class="w-full h-64 md:h-[600px] object-cover">
 
-        <div class="campo">
-            <label for="email">e-mail</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="digite seu e-mail"
-                required
-            >
-        </div>
+                    <img
+                        src="../assets/images/Rectangle 116.png"
+                        alt="Ambiente KOMBI coffee"
+                        class="w-full h-64 md:h-[600px] object-cover">
 
-        <div class="campo">
-            <label for="mensagem">mensagem</label>
-            <textarea
-                id="mensagem"
-                name="mensagem"
-                placeholder="escreva sua mensagem"
-                required
-            ></textarea>
-        </div>
+                    <img
+                        src="../assets/images/Rectangle 118.png"
+                        alt="Ambiente KOMBI coffee"
+                        class="w-full h-64 md:h-[600px] object-cover">
 
-        <button type="submit">Enviar</button>
+                    <img
+                        src="../assets/images/Rectangle 119 (1).png"
+                        alt="Ambiente KOMBI coffee"
+                        class="w-full h-64 md:h-[600px] object-cover">
 
-    </form>
+                    <img
+                        src="../assets/images/Rectangle 117.png"
+                        alt="Ambiente KOMBI coffee"
+                        class="w-full h-64 md:h-[600px] object-cover col-span-2 md:col-span-1">
 
-</section>
+                </div>
 
-<footer class="footer">
-
-    <div class="footer-esquerda">
-
-        <p class="copyright">
-            team cafeína @ 2026 - Centro Universitário Senac Santo Amaro
-        </p>
-
-        <div class="footer-marcas">
-
-            <div class="marca-equipe">
-                <span class="icone-cafe">☕</span>
-                <span>team cafeína</span>
             </div>
 
-            <div class="marca-kombi">
-                <span class="icone-kombi">☮</span>
-                <span>kombi coffee</span>
+        </section>
+
+        <section id="produtos" class="bg-[#F8F8D9] px-6 py-16 md:py-24">
+
+            <div class="max-w-7xl mx-auto">
+
+                <h2 class="text-3xl md:text-5xl text-center font-bold text-[#8D4805] mb-14">
+
+                    kombi <span class="text-[#E35336]">style</span>
+
+                </h2>
+
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-12">
+
+                    <a href="../produto.html?item=bolsa" class="group text-left">
+
+                        <div class="overflow-hidden">
+
+                            <img
+                                src="../assets/images/Group 1171275240.png"
+                                alt="Bolsa KOMBI"
+                                class="w-full h-56 md:h-64 object-contain transition-transform duration-300 group-hover:scale-105">
+
+                        </div>
+
+                        <p class="text-[#8D4805] mt-4 font-semibold">Bolsa KOMBI</p>
+
+                    </a>
+
+                    <a href="../produto.html?item=bone" class="group text-left">
+
+                        <div class="overflow-hidden">
+
+                            <img
+                                src="../assets/images/Group 1171275239.png"
+                                alt="Boné KOMBI"
+                                class="w-full h-56 md:h-64 object-contain transition-transform duration-300 group-hover:scale-105">
+
+                        </div>
+
+                        <p class="text-[#8D4805] mt-4 font-semibold">Boné KOMBI</p>
+
+                    </a>
+
+
+                    <a href="../produto.html?item=camiseta" class="group text-left">
+
+                        <div class="overflow-hidden">
+
+                            <img
+                                src="../assets/images/Group 1171275238.png"
+                                alt="Camiseta KOMBI"
+                                class="w-full h-56 md:h-64 object-contain transition-transform duration-300 group-hover:scale-105">
+
+                        </div>
+
+                        <p class="text-[#8D4805] mt-4 font-semibold">Camiseta KOMBI</p>
+
+                    </a>
+
+                    <a href="../produto.html?item=caneca" class="group text-left">
+
+                        <div class="overflow-hidden">
+
+                            <img
+                                src="../assets/images/Group 1171275236.png"
+                                alt="Caneca KOMBI"
+                                class="w-full h-56 md:h-64 object-contain transition-transform duration-300 group-hover:scale-105">
+
+                        </div>
+
+                        <p class="text-[#8D4805] mt-4 font-semibold">Caneca KOMBI</p>
+
+                    </a>
+
+
+                    <!-- BABY LOOK -->
+                    <a href="../produto.html?item=babylook" class="group text-left">
+
+                        <div class="overflow-hidden">
+
+                            <img
+                                src="../assets/images/Group 1171275237.png"
+                                alt="Baby look KOMBI"
+                                class="w-full h-56 md:h-64 object-contain transition-transform duration-300 group-hover:scale-105">
+
+                        </div>
+
+                        <p class="text-[#8D4805] mt-4 font-semibold">Baby look KOMBI</p>
+
+                    </a>
+
+                </div>
+
             </div>
 
-        </div>
+        </section>
 
-    </div>
+        <section id="cardapio" style="
+   position: relative;
+width: 100%;
+height: clamp(500px, 80vh, 720px);
+margin: 32px 0 90px;
+overflow: hidden;
+">
+            <img
+                src="../assets/images/Rectangle 115 (1).png"
+                alt="KOMBI coffee"
+                style="
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            inset: 0;
+            object-fit: cover;
+            object-position: center;
+        ">
 
-    <div class="footer-redes">
+            <div style="
+        position: absolute;
+        inset: 0;
+        background-color: rgba(248, 248, 217, 0.65);
+    "></div>
 
-        <a href="#" aria-label="Facebook" class="rede facebook">f</a>
+            <!-- Conteúdo centralizado -->
+            <div style="
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        z-index: 2;
+    ">
 
-        <a href="#" aria-label="Figma" class="rede figma">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#F24E1E" d="M8 2h4v6H8a3 3 0 1 1 0-6Z"/>
-                <path fill="#FF7262" d="M12 2h4a3 3 0 1 1 0 6h-4V2Z"/>
-                <path fill="#A259FF" d="M8 8h4v6H8a3 3 0 1 1 0-6Z"/>
-                <path fill="#1ABCFE" d="M12 8h4a3 3 0 1 1-3 3V8Z"/>
-                <path fill="#0ACF83" d="M8 14h4v3a3 3 0 1 1-4-3Z"/>
-            </svg>
-        </a>
+                <h2 style="
+            color: #E35336;
+            font-size: clamp(36px, 4vw, 64px);
+            font-weight: 500;
+            text-align: center;
+            margin: 0;
+        ">
+                    Acesse o nosso cardápio
+                </h2>
+                <a
+                    href="./pages/cardapio.php"
+                    style="
+                display: inline-block;
+                background-color: #E35336;
+                color: white;
+                text-decoration: none;
+                padding: 18px 72px;
+                border-radius: 30px;
+                font-size: 24px;
+                font-weight: 500;
+                transition: background-color 0.3s;
+            "
+                    onmouseover="this.style.backgroundColor='#8D4805'"
+                    onmouseout="this.style.backgroundColor='#E35336'">
+                    Acesse
+                </a>
 
-        <a href="#" aria-label="GitHub" class="rede github">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.55 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.44.11-2.99 0 0 .95-.3 3.08 1.16a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.16 3.08-1.16.61 1.55.23 2.71.11 2.99.72.79 1.16 1.8 1.16 3.03 0 4.31-2.63 5.27-5.14 5.55.4.35.75 1.03.75 2.08v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/>
-            </svg>
-        </a>
+            </div>
 
-        <a href="#" aria-label="Notion" class="rede notion">N</a>
+        </section>
 
-    </div>
+        <section id="historia" class="bg-[#F8F8D9] px-6 py-12 md:py-14 scroll-mt-10">
 
-</footer>
+            <div class="max-w-5xl mx-auto">
 
+                <h2 class="text-[#8D4805] text-2xl md:text-3xl font-semibold text-center mb-7">
+                    A história por trás da xícara
+                </h2>
+
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12">
+                    <img
+                        src="../assets/images/Rectangle 112.png"
+                        alt="História da KOMBI coffee"
+                        class="w-full md:w-[40%] object-cover rounded-sm"
+                        style="width: 600px; max-width: 100%; height: 400px; object-fit: cover;">
+
+                    <p class="w-full md:w-[38%] text-[#8D4805] leading-relaxed text-justify" style="font-size: 20px;">
+                        A nossa cafeteria nasceu de um sonho de infância
+                        e de uma homenagem cheia de carinho. Fundada por
+                        Sophia Vergara que cresceu vendo o pai transformar
+                        a paixão pelo café.
+                    </p>
+
+                </div>
+
+                <div class="mt-7 text-[#8D4805] text-base leading-relaxed">
+
+                    <p>
+                        "Quando decidi abrir este espaço em 2018, sabia que
+                        não seria apenas um negócio, mas uma forma de honrar
+                        os ensinamentos do meu pai e a arte de acolher pessoas.
+                        Unimos a nostalgia dos anos 70 com processos modernos
+                        para que cada cliente sinta que este lugar também é um
+                        pouco seu."
+                    </p>
+
+                    <strong class="italic underline block mt-1">
+                        — Sophia Vergara, Fundadora
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="localidade" class="w-full px-6 py-12 md:py-14 scroll-mt-10">
+
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16"
+                style="background-color: #84915B; border-radius: 10px; padding: 32px;">
+
+                <div class="w-full max-w-[380px] shrink-0">
+
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query=KOMBI+Coffee+Sao+Paulo"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group relative block w-full h-[150px] overflow-hidden rounded-md">
+
+                        <img
+                            src="../assets/images/banner4.png"
+                            alt="Fachada da KOMBI coffee"
+                            class="w-full h-full object-contain transition duration-500 group-hover:scale-105">
+
+
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/0 transition duration-300 group-hover:bg-black/45">
+
+                            <span class="rounded-full bg-[#8D4805] px-6 py-2 text-sm font-medium text-white opacity-0 transition duration-300 group-hover:opacity-100">
+                                Ver no Maps
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                    <p class="mt-3 text-sm text-white">
+                        Av. José Maria Whitaker, 370 - Vila Mariana, São Paulo - SP, 04057-000
+                    </p>
+
+                </div>
+
+                <div class="w-full max-w-[300px] text-white">
+
+                    <h2 class="mb-5 text-3xl font-semibold">
+                        Localidade
+                    </h2>
+
+                    <p class="text-lg leading-relaxed text-justify">
+                        Um espaço pensado para você dar uma pausa no dia,
+                        encontrar amigos ou trabalhar com um bom café
+                        ao lado.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="franqueado" class="bg-[#F8F8D9] px-6 py-16 md:py-20" style="min-height: 95vh; scroll-margin-top: 0; display: flex; align-items: center;">
+
+            <div class="w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
+
+                <div class="w-full">
+
+                    <h2 class="text-[#8D4805] text-3xl md:text-4xl font-semibold leading-tight mb-4"
+                        style="font-size: clamp(32px, 3.2vw, 52px);">
+                        quer ser um
+                        <br>
+                        franqueado?
+                    </h2>
+
+                    <p class="text-[#8D4805] leading-relaxed text-left" style="font-size: 24px;">
+                        Na KOMBI Coffee, tradição e inovação caminham juntas.
+                        Procuramos parceiros com visão de futuro, dedicados
+                        a construir relacionamentos e a levar nossa paixão
+                        pelo café e pelo bem-receber para novas cidades.
+                    </p>
+
+                </div>
+
+                <form class="w-full flex flex-col gap-4">
+
+                    <!-- Nome -->
+                    <div class="flex flex-col gap-1">
+                        <label for="nome" class="text-[#8D4805] text-base">
+                            Nome
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            placeholder="Digite seu nome"
+                            required
+                            class="w-full border border-[#B9A98E] bg-white/70 px-3 py-2.5 text-sm text-[#8D4805] outline-none focus:border-[#8D4805] placeholder:text-[#CFC5B8]" style="height: 64px; font-size: 16px; padding: 14px 16px;">
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label for="email" class="text-[#8D4805] text-base">
+                            E-mail
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Digite seu e-mail"
+                            required
+                            class="w-full border border-[#B9A98E] bg-white/70 px-3 py-2.5 text-sm text-[#8D4805] outline-none focus:border-[#8D4805] placeholder:text-[#CFC5B8]" style="height: 64px; font-size: 16px; padding: 14px 16px;">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <label for="mensagem" class="text-[#8D4805] text-base">
+                            Mensagem
+                        </label>
+
+                        <textarea
+                            id="mensagem"
+                            name="mensagem"
+                            rows="1"
+                            placeholder="Escreva sua mensagem"
+                            required
+                            class="w-full resize-none border border-[#B9A98E] bg-white/70 px-3 py-2.5 text-sm text-[#8D4805] outline-none focus:border-[#8D4805] placeholder:text-[#CFC5B8]"
+                            style="height: 64px; font-size: 16px; padding: 14px 16px;"></textarea>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="self-end w-32 rounded-full bg-[#8D4805] px-6 py-2 text-sm text-white shadow-md transition duration-300 hover:bg-[#E35336] hover:scale-105"
+                        style="width: 160px; height: 56px; font-size: 16px;">
+                        Enviar
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <footer class="bg-[#F8F8D9] border-t border-[#D8D4B8] px-6 py-8">
+
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+
+                <div class="flex flex-col gap-3">
+
+                    <p class="text-[#8D4805] text-sm font-medium">
+                        team cafeína @ 2026 - Centro Universitário Senac Santo Amaro
+                    </p>
+
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">☕</span>
+                        <span class="text-[#8D4805] font-semibold">
+                            team cafeína
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl text-[#84915B]">☮</span>
+                        <span class="text-[#84915B] font-semibold">
+                            kombi coffee
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="flex items-center gap-5">
+
+                    <a href="#" aria-label="Acessibilidade"
+                        class="text-[#8D4805] text-xl hover:text-[#E35336] transition">
+                        ♿
+                    </a>
+
+                    <a href="#" aria-label="Figma"
+                        class="text-[#8D4805] text-xl hover:text-[#E35336] transition">
+                        🎨
+                    </a>
+
+                    <a href="#" aria-label="GitHub"
+                        class="text-[#8D4805] text-xl hover:text-[#E35336] transition">
+                        ◉
+                    </a>
+
+                    <a href="#" aria-label="Notion"
+                        class="text-[#8D4805] text-xl hover:text-[#E35336] transition">
+                        ▣
+                    </a>
+
+                </div>
+
+            </div>
+
+        </footer>
 
     </main>
 
-
-    <script src="./assets/js/script.js"></script>
+    <script src="../assets/js/script.js"></script>
 
 </body>
+
 </html>

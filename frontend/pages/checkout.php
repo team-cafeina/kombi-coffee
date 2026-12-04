@@ -83,6 +83,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $movimentos = new MovimentoEstoque($pdo);
         $pedidoId = $pedidoModel->criar(
             $clienteId,
+            $form['nome'],
+            $telefone,
             $itens,
             $form['observacoes'],
             $movimentos
@@ -130,8 +132,7 @@ require __DIR__ . '/partials/loja-inicio.php';
                                 name="nome"
                                 value="<?= e($form['nome']) ?>"
                                 placeholder="Seu nome"
-                                required
-                            >
+                                required>
                         </div>
                         <div class="col-12 col-md-6">
                             <label for="telefone" class="form-label">Telefone / WhatsApp <span class="text-danger">*</span></label>
@@ -142,8 +143,7 @@ require __DIR__ . '/partials/loja-inicio.php';
                                 name="telefone"
                                 value="<?= e($form['telefone']) ?>"
                                 placeholder="(11) 99999-9999"
-                                required
-                            >
+                                required>
                         </div>
                         <div class="col-12 col-md-6">
                             <label for="email" class="form-label">E-mail <span class="text-body-secondary small">(opcional)</span></label>
@@ -153,8 +153,7 @@ require __DIR__ . '/partials/loja-inicio.php';
                                 id="email"
                                 name="email"
                                 value="<?= e($form['email']) ?>"
-                                placeholder="voce@email.com"
-                            >
+                                placeholder="voce@email.com">
                         </div>
                         <div class="col-12 col-md-6">
                             <label for="endereco" class="form-label">Endereço <span class="text-body-secondary small">(opcional)</span></label>
@@ -164,8 +163,7 @@ require __DIR__ . '/partials/loja-inicio.php';
                                 id="endereco"
                                 name="endereco"
                                 value="<?= e($form['endereco']) ?>"
-                                placeholder="Rua, número, bairro"
-                            >
+                                placeholder="Rua, número, bairro">
                         </div>
                         <div class="col-12">
                             <label for="observacoes" class="form-label">Observações <span class="text-body-secondary small">(opcional)</span></label>
@@ -174,8 +172,7 @@ require __DIR__ . '/partials/loja-inicio.php';
                                 id="observacoes"
                                 name="observacoes"
                                 rows="3"
-                                placeholder="Ex.: sem açúcar, troco para R$ 50..."
-                            ><?= e($form['observacoes']) ?></textarea>
+                                placeholder="Ex.: sem açúcar, troco para R$ 50..."><?= e($form['observacoes']) ?></textarea>
                         </div>
                     </div>
 
