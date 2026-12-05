@@ -54,13 +54,6 @@ $avisoSucesso = get_flash('success');
 
 <!DOCTYPE html>
 <html lang="pt-br" class="scroll-smooth">
-<style>
-    @media (min-width: 1024px) {
-        #menu-catalogo {
-            width: calc(100% - 344px);
-        }
-    }
-</style>
 
 <head>
     <meta charset="UTF-8">
@@ -71,6 +64,76 @@ $avisoSucesso = get_flash('success');
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../assets/styles/app-output.css">
+
+    <!-- Layout responsivo do cardápio (independe do CSS compilado). -->
+    <style>
+        /* Especial de Natal: carrossel no celular, 3 colunas a partir do tablet. */
+        .cardapio-natal {
+            display: grid;
+            gap: 16px;
+        }
+
+        .cardapio-natal-cards {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .cardapio-natal-cards > * {
+            flex: 0 0 72%;
+            scroll-snap-align: start;
+        }
+
+        #modal-produto {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* Abaixo de 1024px o cashback fica em cima da busca: tira a sobreposição. */
+        @media (max-width: 1023px) {
+            .cardapio-conteudo {
+                margin-top: 16px;
+            }
+        }
+
+        @media (max-width: 639px) {
+            #modal-produto-imagem {
+                height: 200px;
+            }
+
+            #modal-produto-preco {
+                margin-top: 24px;
+            }
+        }
+
+        @media (min-width: 640px) {
+            .cardapio-natal-cards {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                overflow: visible;
+                padding-bottom: 0;
+            }
+
+            .cardapio-natal-cards > * {
+                flex: none;
+            }
+        }
+
+        /* Computador: sacola fixa numa coluna de 320px à direita. */
+        @media (min-width: 1024px) {
+            .cardapio-natal {
+                grid-template-columns: minmax(0, 1fr) 320px;
+                gap: 24px;
+                align-items: start;
+            }
+
+            #menu-catalogo {
+                width: calc(100% - 344px);
+            }
+        }
+    </style>
 </head>
 
 <body class="bg-bege-branco font-[family-name:'Rubik',_sans-serif]">
@@ -131,7 +194,7 @@ $avisoSucesso = get_flash('success');
 
     <!-- Área principal: busca, avisos e produtos -->
 
-    <div class="relative z-10 mb-4 w-full rounded-md  mx-auto -mt-10 w-[90%] max-w-5xl">
+    <div class="cardapio-conteudo relative z-10 mx-auto mb-4 -mt-10 w-[90%] max-w-5xl rounded-md">
         <main class="min-w-0">
             <input type="search" id="busca-produto" placeholder="Busque por um produto" class="mb-4 w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-xs text-gray-700 placeholder:text-gray-400 focus:border-marrom-cafe focus:outline-none sm:w-56">
             <?php if ($avisoErro !== null): ?>
@@ -148,8 +211,8 @@ $avisoSucesso = get_flash('success');
 
             <section class="-mt-1">
                 <h2 class="text-xl font-bold text-terracota">Especial de Natal</h2>
-                <div style="display:grid; grid-template-columns:minmax(0, 1fr) 320px; gap:24px; align-items:start;">
-                    <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px;">
+                <div class="cardapio-natal mt-2">
+                    <div class="cardapio-natal-cards">
 
 
                         <!--Primeiro card - Torta de Morango  -->
@@ -395,13 +458,12 @@ $avisoSucesso = get_flash('success');
                         <?php endforeach; ?>
                     </div>
                 </div>
+            </section>
+        </main>
     </div>
 
     <!-- Modal de detalhes e adição do produto à sacola -->
 
-    </section>
-    </main>
-    </div>
     <dialog id="modal-produto"
         class="m-auto w-[90%] max-w-3xl overflow-hidden rounded-2xl border-0 bg-white p-0 shadow-xl backdrop:bg-black/60">
 

@@ -135,12 +135,12 @@ require __DIR__ . '/partials/admin-layout-inicio.php';
 
 <!-- Filtros e ações -->
 <section class="mb-6 flex flex-wrap items-center justify-between gap-4">
-    <form method="get" action="estoque.php" class="flex flex-wrap items-center gap-4">
+    <form method="get" action="estoque.php" class="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-4">
         <?php if ($busca !== ''): ?>
             <input type="hidden" name="busca" value="<?= e($busca) ?>">
         <?php endif; ?>
 
-        <label class="relative block w-48 rounded-lg border border-gray-200 bg-white px-3 py-1.5 shadow-sm focus-within:border-kombi-moss">
+        <label class="relative block w-full rounded-lg border border-gray-200 bg-white px-3 py-1.5 shadow-sm focus-within:border-kombi-moss sm:w-48">
             <span class="block text-[11px] font-semibold text-gray-800">Categoria</span>
             <select name="categoria" onchange="this.form.submit()" class="w-full appearance-none bg-transparent pr-6 text-xs text-gray-500 focus:outline-none">
                 <option value="">Todas as categorias</option>
@@ -151,7 +151,7 @@ require __DIR__ . '/partials/admin-layout-inicio.php';
             <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
         </label>
 
-        <label class="relative block w-48 rounded-lg border border-gray-200 bg-white px-3 py-1.5 shadow-sm focus-within:border-kombi-moss">
+        <label class="relative block w-full rounded-lg border border-gray-200 bg-white px-3 py-1.5 shadow-sm focus-within:border-kombi-moss sm:w-48">
             <span class="block text-[11px] font-semibold text-gray-800">Status</span>
             <select name="status" onchange="this.form.submit()" class="w-full appearance-none bg-transparent pr-6 text-xs text-gray-500 focus:outline-none">
                 <option value="">Todos os status</option>
@@ -166,20 +166,20 @@ require __DIR__ . '/partials/admin-layout-inicio.php';
         <noscript><button type="submit" class="k-btn-outline">Filtrar</button></noscript>
 
         <?php if ($busca !== '' || $categoriaFiltro > 0 || $statusFiltro !== ''): ?>
-            <a href="estoque.php" class="text-xs font-medium text-kombi-moss hover:underline">
+            <a href="estoque.php" class="col-span-2 text-xs font-medium text-kombi-moss hover:underline">
                 Limpar filtros<?= $busca !== '' ? ' (busca: "' . e($busca) . '")' : '' ?>
             </a>
         <?php endif; ?>
     </form>
 
-    <div class="flex flex-wrap items-center gap-4">
-        <button type="button" class="k-btn-primary" onclick="abrirMovimento('entrada')">
+    <div class="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-4">
+        <button type="button" class="k-btn-primary !px-3 sm:!px-5" onclick="abrirMovimento('entrada')">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>
-            Entrada de Estoque
+            Entrada<span class="hidden sm:inline"> de Estoque</span>
         </button>
-        <button type="button" class="k-btn-outline" onclick="abrirMovimento('saida')">
+        <button type="button" class="k-btn-outline !px-3 sm:!px-5" onclick="abrirMovimento('saida')">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15V4m0 0L8 8m4-4 4 4M4 19h16"/></svg>
-            Saída de Estoque
+            Saída<span class="hidden sm:inline"> de Estoque</span>
         </button>
     </div>
 </section>
@@ -326,7 +326,7 @@ require __DIR__ . '/partials/admin-layout-inicio.php';
 </section>
 
 <!-- Modal de entrada/saída -->
-<dialog id="modalMovimento" class="w-full max-w-md rounded-2xl p-0 shadow-xl backdrop:bg-black/30">
+<dialog id="modalMovimento" class="w-[calc(100%-2rem)] max-w-md rounded-2xl p-0 shadow-xl backdrop:bg-black/30">
     <form method="post" action="estoque-movimentar.php" class="p-6">
         <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
         <input type="hidden" name="tipo" id="movimentoTipo" value="entrada">

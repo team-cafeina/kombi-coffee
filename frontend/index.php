@@ -16,6 +16,25 @@ declare(strict_types=1); ?>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <title>KOMBI coffee</title>
+
+    <!-- Ajustes responsivos da home (independem do CSS compilado). -->
+    <style>
+        .home-nav { column-gap: 20px; row-gap: 10px; }
+        .home-cta-botao { padding: 14px 48px; font-size: 20px; }
+        .home-historia-img { height: 260px; }
+        .home-historia-texto { font-size: 17px; }
+        .home-franqueado-texto { font-size: 18px; }
+        .texto-justificado { text-align: left; }
+
+        @media (min-width: 768px) {
+            .home-nav { column-gap: 56px; }
+            .home-cta-botao { padding: 18px 72px; font-size: 24px; }
+            .home-historia-img { height: 400px; }
+            .home-historia-texto { font-size: 20px; }
+            .home-franqueado-texto { font-size: 24px; }
+            .texto-justificado { text-align: justify; }
+        }
+    </style>
 </head>
 
 <body class="bg-[#F8F8D9] font-['Poppins'] text-[#8D4805]">
@@ -25,7 +44,7 @@ declare(strict_types=1); ?>
 
         <div class="relative mx-auto flex w-full max-w-7xl items-center justify-center">
 
-            <nav class="flex flex-wrap items-center justify-center gap-5 text-sm text-[#8D4805]" style="column-gap: 56px;">
+            <nav class="home-nav flex flex-wrap items-center justify-center text-sm text-[#8D4805]">
 
                 <a href="#produtos" class="hover:text-[#E35336] transition">Produtos</a>
                 <a href="#cardapio" class="hover:text-[#E35336] transition">Cardápio</a>
@@ -279,14 +298,13 @@ overflow: hidden;
                 </h2>
                 <a
                     href="./pages/cardapio.php"
+                    class="home-cta-botao"
                     style="
                 display: inline-block;
                 background-color: #E35336;
                 color: white;
                 text-decoration: none;
-                padding: 18px 72px;
                 border-radius: 30px;
-                font-size: 24px;
                 font-weight: 500;
                 transition: background-color 0.3s;
             "
@@ -311,10 +329,10 @@ overflow: hidden;
                     <img
                         src="../assets/images/Rectangle 112.png"
                         alt="História da KOMBI coffee"
-                        class="w-full md:w-[40%] object-cover rounded-sm"
-                        style="width: 600px; max-width: 100%; height: 400px; object-fit: cover;">
+                        class="home-historia-img w-full md:w-[40%] object-cover rounded-sm"
+                        style="width: 600px; max-width: 100%; object-fit: cover;">
 
-                    <p class="w-full md:w-[38%] text-[#8D4805] leading-relaxed text-justify" style="font-size: 20px;">
+                    <p class="home-historia-texto texto-justificado w-full md:w-[38%] text-[#8D4805] leading-relaxed">
                         A nossa cafeteria nasceu de um sonho de infância
                         e de uma homenagem cheia de carinho. Fundada por
                         Sophia Vergara que cresceu vendo o pai transformar
@@ -386,7 +404,7 @@ overflow: hidden;
                         Localidade
                     </h2>
 
-                    <p class="text-lg leading-relaxed text-justify">
+                    <p class="texto-justificado text-lg leading-relaxed">
                         Um espaço pensado para você dar uma pausa no dia,
                         encontrar amigos ou trabalhar com um bom café
                         ao lado.
@@ -411,7 +429,7 @@ overflow: hidden;
                         franqueado?
                     </h2>
 
-                    <p class="text-[#8D4805] leading-relaxed text-left" style="font-size: 24px;">
+                    <p class="home-franqueado-texto text-[#8D4805] leading-relaxed text-left">
                         Na KOMBI Coffee, tradição e inovação caminham juntas.
                         Procuramos parceiros com visão de futuro, dedicados
                         a construir relacionamentos e a levar nossa paixão

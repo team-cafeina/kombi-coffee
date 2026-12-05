@@ -65,5 +65,33 @@ if (empty($_SESSION['csrf_token'])) {
             .k-badge-neutral { @apply border-gray-200 bg-gray-50 text-gray-500; }
         }
     </style>
+    <!-- Celular: cada linha das tabelas vira um card (rótulos vêm do <thead>, ver admin-layout-fim.php). -->
+    <style>
+        @media (max-width: 639px) {
+            .k-table thead { display: none; }
+            .k-table, .k-table tbody, .k-table tfoot { display: block; width: 100%; }
+            .k-table tbody tr { display: block; padding: 12px 16px; }
+            .k-table tbody td {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 4px 0 !important;
+                text-align: right !important;
+            }
+            .k-table tbody td[data-label]::before {
+                content: attr(data-label);
+                flex-shrink: 0;
+                font-size: 12px;
+                font-weight: 600;
+                color: #6b7280;
+                text-align: left;
+            }
+            .k-table tbody td:not([data-label]) { display: block; padding-bottom: 8px !important; text-align: left !important; }
+            .k-table tbody td[colspan] { padding: 24px 0 !important; text-align: center !important; }
+            .k-table tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px; }
+            .k-table tfoot th { display: block; padding: 0 !important; }
+        }
+    </style>
 </head>
 <body class="bg-kombi-page font-sans text-gray-800 antialiased selection:bg-kombi-moss selection:text-white">

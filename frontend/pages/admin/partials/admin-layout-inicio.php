@@ -43,29 +43,29 @@ require __DIR__ . '/admin-head.php';
 
     <div class="flex min-w-0 flex-1 p-3 lg:pl-0">
         <div class="k-panel flex min-w-0 flex-1 flex-col">
-            <header class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 px-5 py-4 sm:px-7">
-                <div class="flex min-w-0 items-center gap-3">
-                    <button type="button" onclick="toggleSidebar()" class="rounded-lg border border-gray-200 p-2 text-gray-600 lg:hidden" aria-label="Abrir menu">
+            <header class="flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-4 sm:px-7">
+                <div class="flex min-w-0 flex-1 items-center gap-3">
+                    <button type="button" onclick="toggleSidebar()" class="shrink-0 rounded-lg border border-gray-200 p-2 text-gray-600 lg:hidden" aria-label="Abrir menu">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
-                    <h1 class="flex flex-wrap items-center gap-1.5 text-xl text-gray-700 sm:text-2xl">
+                    <h1 class="flex min-w-0 flex-wrap items-center gap-1.5 text-lg text-gray-700 sm:text-2xl">
                         <?php foreach ($breadcrumb as $i => $crumb): ?>
                             <?php $ultimo = $i === count($breadcrumb) - 1; ?>
                             <?php if ($i > 0): ?>
-                                <span class="text-base text-gray-400" aria-hidden="true">›</span>
+                                <span class="hidden text-base text-gray-400 sm:inline" aria-hidden="true">›</span>
                             <?php endif; ?>
                             <?php if (!$ultimo && !empty($crumb['href'])): ?>
-                                <a href="<?= htmlspecialchars($crumb['href']) ?>" class="text-gray-500 hover:text-kombi-moss"><?= htmlspecialchars($crumb['label']) ?></a>
+                                <a href="<?= htmlspecialchars($crumb['href']) ?>" class="hidden text-gray-500 hover:text-kombi-moss sm:inline"><?= htmlspecialchars($crumb['label']) ?></a>
                             <?php else: ?>
-                                <span class="<?= count($breadcrumb) > 1 ? 'font-medium text-kombi-moss' : '' ?>"><?= htmlspecialchars($crumb['label']) ?></span>
+                                <span class="truncate <?= count($breadcrumb) > 1 ? 'font-medium text-kombi-moss' : '' ?>"><?= htmlspecialchars($crumb['label']) ?></span>
                             <?php endif; ?>
                         <?php endforeach; ?>
                     </h1>
                 </div>
 
-                <div class="flex items-center gap-3">
+                <div class="flex shrink-0 items-center gap-2 sm:gap-3">
                     <form action="estoque.php" method="get" class="relative hidden md:block" role="search">
                         <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-gray-400">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -96,7 +96,7 @@ require __DIR__ . '/admin-head.php';
                 </div>
             </header>
 
-            <main class="flex-1 px-5 py-6 sm:px-7">
+            <main class="flex-1 px-4 py-6 sm:px-7">
                 <?php if ($pageSubtitle !== '' || $headerActions !== []): ?>
                     <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
                         <p class="text-sm text-gray-500"><?= htmlspecialchars($pageSubtitle) ?></p>

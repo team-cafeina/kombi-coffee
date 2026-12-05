@@ -132,7 +132,7 @@ $success = get_flash('success');
                         <button type="submit" class="btn btn-brand w-100">Entrar</button>
                     </form>
 
-                    <div class="d-flex justify-content-between mt-4 small">
+                    <div class="d-flex flex-wrap justify-content-between gap-2 mt-4 small">
                         <a href="../index.php" class="link-secondary">← Página inicial</a>
                         <span class="text-body-secondary">Esqueceu a senha? Fale com a gerência.</span>
                     </div>
