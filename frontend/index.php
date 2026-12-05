@@ -177,8 +177,6 @@ declare(strict_types=1); ?>
 
                         </div>
 
-                        <p class="text-[#8D4805] mt-4 font-semibold">Bolsa KOMBI</p>
-
                     </a>
 
                     <a href="../produto.html?item=bone" class="group text-left">
@@ -191,8 +189,6 @@ declare(strict_types=1); ?>
                                 class="w-full h-56 md:h-64 object-contain transition-transform duration-300 group-hover:scale-105">
 
                         </div>
-
-                        <p class="text-[#8D4805] mt-4 font-semibold">Boné KOMBI</p>
 
                     </a>
 
@@ -208,8 +204,6 @@ declare(strict_types=1); ?>
 
                         </div>
 
-                        <p class="text-[#8D4805] mt-4 font-semibold">Camiseta KOMBI</p>
-
                     </a>
 
                     <a href="../produto.html?item=caneca" class="group text-left">
@@ -222,8 +216,6 @@ declare(strict_types=1); ?>
                                 class="w-full h-56 md:h-64 object-contain transition-transform duration-300 group-hover:scale-105">
 
                         </div>
-
-                        <p class="text-[#8D4805] mt-4 font-semibold">Caneca KOMBI</p>
 
                     </a>
 
@@ -239,8 +231,6 @@ declare(strict_types=1); ?>
                                 class="w-full h-56 md:h-64 object-contain transition-transform duration-300 group-hover:scale-105">
 
                         </div>
-
-                        <p class="text-[#8D4805] mt-4 font-semibold">Baby look KOMBI</p>
 
                     </a>
 
