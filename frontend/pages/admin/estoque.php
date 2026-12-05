@@ -1,368 +1,381 @@
 <?php
-session_start();
 
-$pageTitle = 'Controle de Estoque - KOMBI Coffee';
-$activeMenu = 'produtos';
+declare(strict_types=1);
 
-// Processamento de entrada rápida de estoque (POST)
-$mensagemSucesso = null;
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'entrada_rapida') {
-    $skuEntrada = trim($_POST['sku'] ?? '');
-    $qtdEntrada = max(1, (int)($_POST['quantidade'] ?? 1));
-    $mensagemSucesso = "Entrada de +{$qtdEntrada} unidade(s) registrada para o SKU {$skuEntrada}.";
+/** Controle de estoque: indicadores, filtros, lista de produtos e movimentações. */
+
+require_once __DIR__ . '/../../../backend/config/bootstrap.php';
+
+$auth = new Auth($pdo);
+$auth->requireLogin('../login.php');
+$user = $auth->user();
+
+$produtoModel = new Produto($pdo);
+$movimentoModel = new MovimentoEstoque($pdo);
+
+$produtos = $produtoModel->all();
+$categorias = (new Categoria($pdo))->all();
+$totais = $movimentoModel->totais();
+$estoqueBaixo = $produtoModel->lowStock();
+$movimentacoes = $movimentoModel->recentes(8);
+$success = get_flash('success');
+$error = get_flash('error');
+
+/** Situação do estoque de um produto: em_estoque, baixo ou critico. */
+function situacaoEstoque(array $produto): string
+{
+    $estoque = (int) $produto['estoque'];
+    $minimo = (int) $produto['estoque_minimo'];
+
+    if ($estoque === 0 || $estoque <= intdiv($minimo, 2)) {
+        return 'critico';
+    }
+
+    return $estoque <= $minimo ? 'baixo' : 'em_estoque';
 }
 
-// Filtros via GET
-$busca = trim($_GET['busca'] ?? '');
-$categoriaFiltro = $_GET['categoria'] ?? '';
-$statusFiltro = $_GET['status'] ?? '';
-$paginaAtual = max(1, (int)($_GET['pagina'] ?? 1));
-
-// Dados mockados fiéis ao protótipo Dashboard - 5 (substituir por consulta PDO)
-$produtos = [
-    [
-        'id' => 1,
-        'nome' => 'Nome do produto',
-        'descricao' => 'Descrição',
-        'sku' => '000-000-00',
-        'categoria' => 'Utilidades',
-        'quantidade' => 45,
-        'minimo' => 15,
-        'status' => 'Em estoque',
-    ],
-    [
-        'id' => 2,
-        'nome' => 'Nome do produto',
-        'descricao' => 'Descrição',
-        'sku' => '000-000-00',
-        'categoria' => 'Utilidades',
-        'quantidade' => 8,
-        'minimo' => 10,
-        'status' => 'Baixo',
-    ],
-    [
-        'id' => 3,
-        'nome' => 'Nome do produto',
-        'descricao' => 'Descrição',
-        'sku' => '000-000-00',
-        'categoria' => 'Utilidades',
-        'quantidade' => 3,
-        'minimo' => 10,
-        'status' => 'Crítico',
-    ],
-    [
-        'id' => 4,
-        'nome' => 'Nome do produto',
-        'descricao' => 'Descrição',
-        'sku' => '000-000-00',
-        'categoria' => 'Utilidades',
-        'quantidade' => 45,
-        'minimo' => 15,
-        'status' => 'Em estoque',
-    ],
-    [
-        'id' => 5,
-        'nome' => 'Nome do produto',
-        'descricao' => 'Descrição',
-        'sku' => '000-000-00',
-        'categoria' => 'Utilidades',
-        'quantidade' => 45,
-        'minimo' => 15,
-        'status' => 'Em estoque',
-    ],
+$situacoes = [
+    'em_estoque' => ['label' => 'Em estoque', 'classe' => 'k-badge-ok'],
+    'baixo' => ['label' => 'Baixo', 'classe' => 'k-badge-warn'],
+    'critico' => ['label' => 'Crítico', 'classe' => 'k-badge-danger'],
 ];
 
-// Aplicação de filtros em memória
-$produtosFiltrados = array_filter($produtos, function ($item) use ($busca, $categoriaFiltro, $statusFiltro) {
-    if ($busca !== '') {
-        $termo = mb_strtolower($busca);
-        $matchNome = str_contains(mb_strtolower($item['nome']), $termo);
-        $matchSku = str_contains(mb_strtolower($item['sku']), $termo);
-        if (!$matchNome && !$matchSku) return false;
-    }
-    if ($categoriaFiltro !== '' && $item['categoria'] !== $categoriaFiltro) {
-        return false;
-    }
-    if ($statusFiltro !== '' && $item['status'] !== $statusFiltro) {
-        return false;
-    }
-    return true;
-});
+// Filtros via GET
+$busca = trim((string) ($_GET['busca'] ?? ''));
+$categoriaFiltro = (int) ($_GET['categoria'] ?? 0);
+$statusFiltro = (string) ($_GET['status'] ?? '');
 
-function getStatusBadgeClasses(string $status): string {
-    return match ($status) {
-        'Em estoque' => 'bg-kombi-moss/15 text-kombi-moss border border-kombi-moss/30',
-        'Baixo'      => 'bg-kombi-mustard/20 text-kombi-brown border border-kombi-mustard/40',
-        'Crítico'    => 'bg-kombi-terracotta/15 text-kombi-terracotta border border-kombi-terracotta/30',
-        default      => 'bg-gray-100 text-gray-700',
-    };
+$produtosFiltrados = array_values(array_filter(
+    $produtos,
+    static function (array $produto) use ($busca, $categoriaFiltro, $statusFiltro): bool {
+        if ($busca !== '') {
+            $termo = mb_strtolower($busca);
+            if (!str_contains(mb_strtolower($produto['nome']), $termo)
+                && !str_contains(mb_strtolower($produto['sku']), $termo)) {
+                return false;
+            }
+        }
+
+        if ($categoriaFiltro > 0 && (int) $produto['categoria_id'] !== $categoriaFiltro) {
+            return false;
+        }
+
+        $situacao = situacaoEstoque($produto);
+        if ($statusFiltro === 'alerta') {
+            return $situacao !== 'em_estoque';
+        }
+
+        return $statusFiltro === '' || $situacao === $statusFiltro;
+    }
+));
+
+// Paginação
+$porPagina = 10;
+$totalFiltrados = count($produtosFiltrados);
+$totalPaginas = max(1, (int) ceil($totalFiltrados / $porPagina));
+$paginaAtual = min($totalPaginas, max(1, (int) ($_GET['pagina'] ?? 1)));
+$produtosPagina = array_slice($produtosFiltrados, ($paginaAtual - 1) * $porPagina, $porPagina);
+
+/** Monta a URL mantendo os filtros atuais. */
+function urlEstoque(array $mudancas): string
+{
+    $parametros = array_merge($_GET, $mudancas);
+    $parametros = array_filter($parametros, static fn ($valor) => $valor !== '' && $valor !== null && $valor !== 0);
+
+    return 'estoque.php' . ($parametros !== [] ? '?' . http_build_query($parametros) : '');
 }
 
-require __DIR__ . '/../partials/admin-head.php';
+$activeMenu = 'estoque';
+$pageTitle = 'Controle de Estoque';
+require __DIR__ . '/partials/admin-layout-inicio.php';
 ?>
 
-<div class="flex min-h-screen">
-    <?php require __DIR__ . '/../partials/admin-sidebar.php'; ?>
+<?php require __DIR__ . '/partials/admin-alertas.php'; ?>
 
-    <!-- Área Principal -->
-    <div class="flex flex-1 flex-col min-w-0">
-        <!-- Topbar Mobile / Busca Global -->
-        <header class="sticky top-0 z-20 flex items-center justify-between border-b border-kombi-brown/15 bg-kombi-cream/95 px-4 py-4 backdrop-blur sm:px-8">
-            <div class="flex items-center gap-3">
-                <button type="button" onclick="toggleSidebar()" class="rounded-xl border border-kombi-brown/20 bg-white p-2 text-kombi-brown lg:hidden" aria-label="Abrir menu">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
-                <div>
-                    <nav class="flex items-center gap-1.5 text-xs text-kombi-brown/70">
-                        <span>Menu</span>
-                        <span>&gt;</span>
-                        <span class="font-medium text-kombi-brown">Controle de Estoque</span>
-                    </nav>
-                    <h1 class="text-xl font-semibold text-kombi-brown sm:text-2xl">Controle de Estoque</h1>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-3">
-                <a href="produto-novo.php"
-                   class="inline-flex items-center gap-2 rounded-full bg-kombi-brown px-5 py-2.5 text-sm font-medium text-kombi-cream shadow-sm transition hover:bg-kombi-brown-dark">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-                    </svg>
-                    <span>Entrada de Estoque</span>
-                </a>
-            </div>
-        </header>
-
-        <main class="flex-1 px-4 py-6 sm:px-8">
-            <?php if ($mensagemSucesso): ?>
-                <div class="mb-6 flex items-center justify-between rounded-2xl border border-kombi-moss/40 bg-kombi-moss/15 px-4 py-3 text-sm font-medium text-kombi-brown">
-                    <span><?= htmlspecialchars($mensagemSucesso) ?></span>
-                    <button type="button" onclick="this.parentElement.remove()" class="text-kombi-brown/70 hover:text-kombi-brown">&times;</button>
-                </div>
-            <?php endif; ?>
-
-            <!-- Cards de KPIs -->
-            <section class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                <!-- Card 1: Total de itens -->
-                <div class="flex items-center justify-between rounded-2xl border border-kombi-brown/15 bg-white p-5 shadow-sm">
-                    <div>
-                        <p class="text-xs font-medium text-kombi-brown/70 uppercase tracking-wide">Total de itens</p>
-                        <p class="mt-1.5 text-2xl font-bold text-kombi-brown sm:text-3xl">256</p>
-                    </div>
-                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-kombi-moss/15 text-kombi-moss">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- Card 2: Valor em estoque -->
-                <div class="flex items-center justify-between rounded-2xl border border-kombi-brown/15 bg-white p-5 shadow-sm">
-                    <div>
-                        <p class="text-xs font-medium text-kombi-brown/70 uppercase tracking-wide">Valor em estoque</p>
-                        <p class="mt-1.5 text-2xl font-bold text-kombi-brown sm:text-3xl">R$ 128.450,75</p>
-                    </div>
-                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-kombi-brown/10 text-kombi-brown">
-                        <span class="text-xl font-bold">$</span>
-                    </div>
-                </div>
-
-                <!-- Card 3: Itens com estoque baixo -->
-                <div class="flex items-center justify-between rounded-2xl border border-kombi-brown/15 bg-white p-5 shadow-sm sm:col-span-2 xl:col-span-1">
-                    <div>
-                        <p class="text-xs font-medium text-kombi-brown/70 uppercase tracking-wide">Itens com estoque baixo</p>
-                        <p class="mt-1.5 text-2xl font-bold text-kombi-terracotta sm:text-3xl">18</p>
-                    </div>
-                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-kombi-mustard/20 text-kombi-mustard">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                        </svg>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Barra de Filtros e Busca -->
-            <section class="mb-6 rounded-2xl border border-kombi-brown/15 bg-white p-4 shadow-sm">
-                <form method="GET" action="estoque.php" class="grid grid-cols-1 gap-3 md:grid-cols-12">
-                    <!-- Campo Buscar -->
-                    <div class="relative md:col-span-5">
-                        <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-kombi-brown/50">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <circle cx="11" cy="11" r="8"/>
-                                <path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
-                            </svg>
-                        </span>
-                        <input type="text"
-                               name="busca"
-                               value="<?= htmlspecialchars($busca) ?>"
-                               placeholder="Buscar produto ou SKU..."
-                               class="w-full rounded-xl border border-kombi-brown/20 bg-kombi-cream/40 py-2.5 pr-4 pl-10 text-sm text-kombi-brown placeholder-kombi-brown/50 focus:border-kombi-moss focus:bg-white focus:outline-none">
-                    </div>
-
-                    <!-- Filtro Categoria -->
-                    <div class="md:col-span-3">
-                        <select name="categoria"
-                                class="w-full rounded-xl border border-kombi-brown/20 bg-kombi-cream/40 px-3.5 py-2.5 text-sm text-kombi-brown focus:border-kombi-moss focus:bg-white focus:outline-none">
-                            <option value="">Todas as categorias</option>
-                            <option value="Utilidades" <?= $categoriaFiltro === 'Utilidades' ? 'selected' : '' ?>>Utilidades</option>
-                            <option value="Cafés" <?= $categoriaFiltro === 'Cafés' ? 'selected' : '' ?>>Cafés</option>
-                            <option value="ICE Lattes" <?= $categoriaFiltro === 'ICE Lattes' ? 'selected' : '' ?>>ICE Lattes</option>
-                        </select>
-                    </div>
-
-                    <!-- Filtro Status -->
-                    <div class="md:col-span-2">
-                        <select name="status"
-                                class="w-full rounded-xl border border-kombi-brown/20 bg-kombi-cream/40 px-3.5 py-2.5 text-sm text-kombi-brown focus:border-kombi-moss focus:bg-white focus:outline-none">
-                            <option value="">Todos os status</option>
-                            <option value="Em estoque" <?= $statusFiltro === 'Em estoque' ? 'selected' : '' ?>>Em estoque</option>
-                            <option value="Baixo" <?= $statusFiltro === 'Baixo' ? 'selected' : '' ?>>Baixo</option>
-                            <option value="Crítico" <?= $statusFiltro === 'Crítico' ? 'selected' : '' ?>>Crítico</option>
-                        </select>
-                    </div>
-
-                    <!-- Botão Filtrar -->
-                    <div class="flex gap-2 md:col-span-2">
-                        <button type="submit"
-                                class="w-full rounded-xl bg-kombi-moss px-4 py-2.5 text-sm font-medium text-white transition hover:bg-kombi-moss-dark">
-                            Filtrar
-                        </button>
-                    </div>
-                </form>
-            </section>
-
-            <!-- Tabela de Produtos -->
-            <section class="overflow-hidden rounded-2xl border border-kombi-brown/15 bg-white shadow-sm">
-                <div class="overflow-x-auto">
-                    <table class="w-full table-auto border-collapse text-left text-sm">
-                        <thead>
-                            <tr class="border-b border-kombi-brown/15 bg-kombi-cream/60 text-xs font-semibold tracking-wider text-kombi-brown uppercase">
-                                <th class="px-5 py-4">Produto</th>
-                                <th class="px-5 py-4">SKU</th>
-                                <th class="px-5 py-4">Categoria</th>
-                                <th class="px-5 py-4 text-center">Quantidade</th>
-                                <th class="px-5 py-4 text-center">Estoque mínimo</th>
-                                <th class="px-5 py-4">Status</th>
-                                <th class="px-5 py-4 text-right">Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-kombi-brown/10">
-                            <?php if (empty($produtosFiltrados)): ?>
-                                <tr>
-                                    <td colspan="7" class="px-5 py-10 text-center text-sm text-kombi-brown/60">
-                                        Nenhum produto encontrado com os filtros informados.
-                                    </td>
-                                </tr>
-                            <?php else: ?>
-                                <?php foreach ($produtosFiltrados as $item): ?>
-                                    <tr class="transition hover:bg-kombi-cream/35">
-                                        <td class="px-5 py-4">
-                                            <div class="flex items-center gap-3">
-                                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-kombi-cream text-kombi-brown border border-kombi-brown/15">
-                                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                                                    </svg>
-                                                </div>
-                                                <div>
-                                                    <p class="font-semibold text-kombi-brown"><?= htmlspecialchars($item['nome']) ?></p>
-                                                    <p class="text-xs text-kombi-brown/65"><?= htmlspecialchars($item['descricao']) ?></p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="px-5 py-4 font-mono text-xs text-kombi-brown/85">
-                                            <?= htmlspecialchars($item['sku']) ?>
-                                        </td>
-                                        <td class="px-5 py-4 text-kombi-brown/85">
-                                            <?= htmlspecialchars($item['categoria']) ?>
-                                        </td>
-                                        <td class="px-5 py-4 text-center font-semibold text-kombi-brown">
-                                            <?= (int)$item['quantidade'] ?>
-                                        </td>
-                                        <td class="px-5 py-4 text-center text-kombi-brown/75">
-                                            <?= (int)$item['minimo'] ?>
-                                        </td>
-                                        <td class="px-5 py-4">
-                                            <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium <?= getStatusBadgeClasses($item['status']) ?>">
-                                                <?= htmlspecialchars($item['status']) ?>
-                                            </span>
-                                        </td>
-                                        <td class="px-5 py-4 text-right">
-                                            <div class="inline-flex items-center justify-end gap-2">
-                                                <!-- Botão Visualizar / Editar -->
-                                                <a href="produto-novo.php?id=<?= (int)$item['id'] ?>"
-                                                   title="Editar produto"
-                                                   class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-kombi-brown/20 bg-white text-kombi-brown transition hover:bg-kombi-cream">
-                                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                                                    </svg>
-                                                </a>
-
-                                                <!-- Botão + Entrada Rápida -->
-                                                <form method="POST" action="estoque.php" class="inline">
-                                                    <input type="hidden" name="acao" value="entrada_rapida">
-                                                    <input type="hidden" name="sku" value="<?= htmlspecialchars($item['sku']) ?>">
-                                                    <input type="hidden" name="quantidade" value="1">
-                                                    <button type="submit"
-                                                            title="Adicionar +1 ao estoque"
-                                                            class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-kombi-moss text-white transition hover:bg-kombi-moss-dark">
-                                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-                                                        </svg>
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Rodapé da Tabela / Paginação -->
-                <div class="flex flex-col items-center justify-between gap-4 border-t border-kombi-brown/15 bg-kombi-cream/40 px-5 py-4 sm:flex-row">
-                    <p class="text-xs text-kombi-brown/75">
-                        Mostrando <span class="font-semibold text-kombi-brown">1</span> a <span class="font-semibold text-kombi-brown">5</span> de <span class="font-semibold text-kombi-brown">234</span> itens
-                    </p>
-
-                    <nav class="inline-flex items-center gap-1.5" aria-label="Paginação">
-                        <a href="?pagina=<?= max(1, $paginaAtual - 1) ?>"
-                           class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-kombi-brown/20 bg-white text-xs font-medium text-kombi-brown transition hover:bg-kombi-cream">
-                            &lt;
-                        </a>
-                        <a href="?pagina=1"
-                           class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-semibold transition <?= $paginaAtual === 1 ? 'bg-kombi-brown text-kombi-cream' : 'border border-kombi-brown/20 bg-white text-kombi-brown hover:bg-kombi-cream' ?>">
-                            1
-                        </a>
-                        <a href="?pagina=2"
-                           class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-semibold transition <?= $paginaAtual === 2 ? 'bg-kombi-brown text-kombi-cream' : 'border border-kombi-brown/20 bg-white text-kombi-brown hover:bg-kombi-cream' ?>">
-                            2
-                        </a>
-                        <a href="?pagina=3"
-                           class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-semibold transition <?= $paginaAtual === 3 ? 'bg-kombi-brown text-kombi-cream' : 'border border-kombi-brown/20 bg-white text-kombi-brown hover:bg-kombi-cream' ?>">
-                            3
-                        </a>
-                        <a href="?pagina=<?= $paginaAtual + 1 ?>"
-                           class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-kombi-brown/20 bg-white text-xs font-medium text-kombi-brown transition hover:bg-kombi-cream">
-                            &gt;
-                        </a>
-                    </nav>
-                </div>
-            </section>
-        </main>
+<!-- Indicadores -->
+<section class="mb-7 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+    <div class="k-card flex items-center gap-4 p-5">
+        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-kombi-moss">
+            <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linejoin="round" d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/>
+                <path stroke-linejoin="round" d="M3 7.5 12 12l9-4.5M12 12v9M7.5 5.25l9 4.5"/>
+            </svg>
+        </div>
+        <div>
+            <p class="text-xs text-gray-700">Total de itens</p>
+            <p class="mt-1 text-3xl font-semibold text-gray-600"><?= number_format($totais['unidades'], 0, ',', '.') ?></p>
+        </div>
     </div>
-</div>
+
+    <div class="k-card flex items-center gap-4 p-5">
+        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-400">
+            <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path stroke-linecap="round" d="M14.5 9.5c-.4-.9-1.4-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2.1-.6-2.5-1.5M12 6.5V8m0 8v1.5"/>
+            </svg>
+        </div>
+        <div>
+            <p class="text-xs text-gray-700">Valor em estoque</p>
+            <p class="mt-1 text-3xl font-semibold text-emerald-400">R$ <?= number_format($totais['valor_venda'], 2, ',', '.') ?></p>
+        </div>
+    </div>
+
+    <div class="k-card flex items-center gap-4 p-5 sm:col-span-2 xl:col-span-1">
+        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-400">
+            <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+            </svg>
+        </div>
+        <div>
+            <p class="text-xs text-gray-700">Itens com estoque baixo</p>
+            <p class="mt-1 text-3xl font-semibold text-amber-400"><?= count($estoqueBaixo) ?></p>
+        </div>
+    </div>
+</section>
+
+<!-- Filtros e ações -->
+<section class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <form method="get" action="estoque.php" class="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-4">
+        <?php if ($busca !== ''): ?>
+            <input type="hidden" name="busca" value="<?= e($busca) ?>">
+        <?php endif; ?>
+
+        <label class="relative block w-full rounded-lg border border-gray-200 bg-white px-3 py-1.5 shadow-sm focus-within:border-kombi-moss sm:w-48">
+            <span class="block text-[11px] font-semibold text-gray-800">Categoria</span>
+            <select name="categoria" onchange="this.form.submit()" class="w-full appearance-none bg-transparent pr-6 text-xs text-gray-500 focus:outline-none">
+                <option value="">Todas as categorias</option>
+                <?php foreach ($categorias as $categoria): ?>
+                    <option value="<?= (int) $categoria['id'] ?>" <?= $categoriaFiltro === (int) $categoria['id'] ? 'selected' : '' ?>><?= e($categoria['nome']) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+        </label>
+
+        <label class="relative block w-full rounded-lg border border-gray-200 bg-white px-3 py-1.5 shadow-sm focus-within:border-kombi-moss sm:w-48">
+            <span class="block text-[11px] font-semibold text-gray-800">Status</span>
+            <select name="status" onchange="this.form.submit()" class="w-full appearance-none bg-transparent pr-6 text-xs text-gray-500 focus:outline-none">
+                <option value="">Todos os status</option>
+                <option value="em_estoque" <?= $statusFiltro === 'em_estoque' ? 'selected' : '' ?>>Em estoque</option>
+                <option value="alerta" <?= $statusFiltro === 'alerta' ? 'selected' : '' ?>>Baixo ou crítico</option>
+                <option value="baixo" <?= $statusFiltro === 'baixo' ? 'selected' : '' ?>>Baixo</option>
+                <option value="critico" <?= $statusFiltro === 'critico' ? 'selected' : '' ?>>Crítico</option>
+            </select>
+            <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+        </label>
+
+        <noscript><button type="submit" class="k-btn-outline">Filtrar</button></noscript>
+
+        <?php if ($busca !== '' || $categoriaFiltro > 0 || $statusFiltro !== ''): ?>
+            <a href="estoque.php" class="col-span-2 text-xs font-medium text-kombi-moss hover:underline">
+                Limpar filtros<?= $busca !== '' ? ' (busca: "' . e($busca) . '")' : '' ?>
+            </a>
+        <?php endif; ?>
+    </form>
+
+    <div class="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-4">
+        <button type="button" class="k-btn-primary !px-3 sm:!px-5" onclick="abrirMovimento('entrada')">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+            Entrada<span class="hidden sm:inline"> de Estoque</span>
+        </button>
+        <button type="button" class="k-btn-outline !px-3 sm:!px-5" onclick="abrirMovimento('saida')">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15V4m0 0L8 8m4-4 4 4M4 19h16"/></svg>
+            Saída<span class="hidden sm:inline"> de Estoque</span>
+        </button>
+    </div>
+</section>
+
+<!-- Tabela de produtos -->
+<section class="k-card overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="k-table">
+            <thead>
+                <tr>
+                    <th class="!text-left">Produto</th>
+                    <th>SKU</th>
+                    <th>Categoria</th>
+                    <th>Quantidade</th>
+                    <th>Estoque mínimo</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if ($produtosPagina === []): ?>
+                    <tr>
+                        <td colspan="7" class="!py-10 text-gray-500">Nenhum produto encontrado com os filtros informados.</td>
+                    </tr>
+                <?php else: ?>
+                    <?php foreach ($produtosPagina as $produto): ?>
+                        <?php
+                        $situacao = $situacoes[situacaoEstoque($produto)];
+                        $imagem = trim((string) ($produto['imagem'] ?? ''));
+                        if ($imagem !== '' && preg_match('#^https?://#i', $imagem) !== 1) {
+                            $imagem = '../../' . ltrim($imagem, '/');
+                        }
+                        ?>
+                        <tr>
+                            <td class="!text-left">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white">
+                                        <?php if ($imagem !== ''): ?>
+                                            <img src="<?= e($imagem) ?>" alt="" class="h-full w-full object-cover">
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="truncate text-xs font-semibold text-gray-800"><?= e($produto['nome']) ?></p>
+                                        <p class="max-w-[220px] truncate text-[11px] text-gray-500"><?= e((string) ($produto['descricao'] ?? '')) ?></p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap text-xs font-medium text-gray-800"><?= e($produto['sku']) ?></td>
+                            <td class="text-xs"><?= e($produto['categoria']) ?></td>
+                            <td class="text-xs font-medium text-gray-800"><?= (int) $produto['estoque'] ?></td>
+                            <td class="text-xs"><?= (int) $produto['estoque_minimo'] ?></td>
+                            <td><span class="k-badge <?= $situacao['classe'] ?>"><?= $situacao['label'] ?></span></td>
+                            <td>
+                                <div class="inline-flex items-center gap-2">
+                                    <a href="produto-form.php?id=<?= (int) $produto['id'] ?>" class="k-icon-btn" title="Editar produto" aria-label="Editar <?= e($produto['nome']) ?>">
+                                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.9 4.6 2.5 2.5M4 20l1-4L16.2 4.8a1.8 1.8 0 0 1 2.5 0l.5.5a1.8 1.8 0 0 1 0 2.5L8 19l-4 1Z"/>
+                                        </svg>
+                                    </a>
+                                    <button type="button" class="k-icon-btn" title="Saída de estoque" aria-label="Saída de estoque de <?= e($produto['nome']) ?>"
+                                            onclick="abrirMovimento('saida', <?= (int) $produto['id'] ?>)">
+                                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 12h14"/></svg>
+                                    </button>
+                                    <button type="button" class="k-icon-btn" title="Entrada de estoque" aria-label="Entrada de estoque de <?= e($produto['nome']) ?>"
+                                            onclick="abrirMovimento('entrada', <?= (int) $produto['id'] ?>)">
+                                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Rodapé / paginação -->
+    <div class="flex flex-col items-center justify-between gap-4 border-t border-gray-100 px-5 py-4 sm:flex-row">
+        <p class="text-xs text-gray-700">
+            <?php if ($totalFiltrados === 0): ?>
+                Nenhum item
+            <?php else: ?>
+                Mostrando <?= ($paginaAtual - 1) * $porPagina + 1 ?> a <?= min($paginaAtual * $porPagina, $totalFiltrados) ?> de <?= $totalFiltrados ?> itens
+            <?php endif; ?>
+        </p>
+
+        <?php if ($totalPaginas > 1): ?>
+            <nav class="inline-flex items-center gap-2" aria-label="Paginação">
+                <a href="<?= e(urlEstoque(['pagina' => max(1, $paginaAtual - 1)])) ?>" aria-label="Página anterior"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 <?= $paginaAtual === 1 ? 'pointer-events-none opacity-40' : '' ?>">‹</a>
+                <?php for ($pagina = 1; $pagina <= $totalPaginas; $pagina++): ?>
+                    <a href="<?= e(urlEstoque(['pagina' => $pagina])) ?>"
+                       <?= $pagina === $paginaAtual ? 'aria-current="page"' : '' ?>
+                       class="inline-flex h-8 w-8 items-center justify-center rounded-md text-xs font-medium <?= $pagina === $paginaAtual ? 'bg-kombi-moss text-white' : 'border border-gray-200 text-gray-500 hover:bg-gray-50' ?>"><?= $pagina ?></a>
+                <?php endfor; ?>
+                <a href="<?= e(urlEstoque(['pagina' => min($totalPaginas, $paginaAtual + 1)])) ?>" aria-label="Próxima página"
+                   class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 <?= $paginaAtual === $totalPaginas ? 'pointer-events-none opacity-40' : '' ?>">›</a>
+            </nav>
+        <?php endif; ?>
+    </div>
+</section>
+
+<!-- Últimas movimentações -->
+<section class="k-card mt-7 overflow-hidden">
+    <div class="border-b border-gray-100 px-5 py-4">
+        <h2 class="font-semibold text-gray-800">Últimas movimentações</h2>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="k-table">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th class="!text-left">Produto</th>
+                    <th>Tipo</th>
+                    <th>Quantidade</th>
+                    <th class="!text-left">Observação</th>
+                    <th>Usuário</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if ($movimentacoes === []): ?>
+                    <tr>
+                        <td colspan="6" class="!py-10 text-gray-500">Nenhuma movimentação registrada.</td>
+                    </tr>
+                <?php else: ?>
+                    <?php foreach ($movimentacoes as $movimento): ?>
+                        <tr>
+                            <td class="whitespace-nowrap text-xs"><?= date('d/m/Y H:i', strtotime((string) $movimento['created_at'])) ?></td>
+                            <td class="!text-left text-xs font-medium text-gray-800"><?= e($movimento['produto']) ?></td>
+                            <td>
+                                <span class="k-badge <?= $movimento['tipo'] === 'entrada' ? 'k-badge-ok' : 'k-badge-danger' ?>">
+                                    <?= $movimento['tipo'] === 'entrada' ? 'Entrada' : 'Saída' ?>
+                                </span>
+                            </td>
+                            <td class="text-xs font-medium text-gray-800"><?= $movimento['tipo'] === 'entrada' ? '+' : '−' ?><?= (int) $movimento['quantidade'] ?></td>
+                            <td class="!text-left text-xs text-gray-500"><?= e((string) ($movimento['observacao'] ?? '')) ?: '—' ?></td>
+                            <td class="text-xs"><?= e($movimento['usuario']) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Modal de entrada/saída -->
+<dialog id="modalMovimento" class="w-[calc(100%-2rem)] max-w-md rounded-2xl p-0 shadow-xl backdrop:bg-black/30">
+    <form method="post" action="estoque-movimentar.php" class="p-6">
+        <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
+        <input type="hidden" name="tipo" id="movimentoTipo" value="entrada">
+
+        <div class="mb-5 flex items-start justify-between">
+            <div>
+                <h2 id="movimentoTitulo" class="text-lg font-semibold text-gray-800">Entrada de Estoque</h2>
+                <p class="text-xs text-gray-500">O saldo do produto é atualizado na hora.</p>
+            </div>
+            <button type="button" onclick="document.getElementById('modalMovimento').close()" class="text-xl leading-none text-gray-400 hover:text-gray-600" aria-label="Fechar">&times;</button>
+        </div>
+
+        <div class="space-y-4">
+            <div>
+                <label for="movimentoProduto" class="k-label">Produto</label>
+                <select id="movimentoProduto" name="produto_id" required class="k-input">
+                    <option value="">Selecione...</option>
+                    <?php foreach ($produtos as $produto): ?>
+                        <option value="<?= (int) $produto['id'] ?>"><?= e($produto['nome']) ?> (<?= (int) $produto['estoque'] ?> em estoque)</option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div>
+                <label for="movimentoQuantidade" class="k-label">Quantidade</label>
+                <input type="number" id="movimentoQuantidade" name="quantidade" min="1" value="1" required class="k-input">
+            </div>
+            <div>
+                <label for="movimentoObservacao" class="k-label">Observação <span class="font-normal text-gray-400">(opcional)</span></label>
+                <input type="text" id="movimentoObservacao" name="observacao" maxlength="255" placeholder="Ex.: reposição do fornecedor" class="k-input">
+            </div>
+        </div>
+
+        <div class="mt-6 flex justify-end gap-3">
+            <button type="button" onclick="document.getElementById('modalMovimento').close()" class="k-btn-cancel">Cancelar</button>
+            <button type="submit" id="movimentoSalvar" class="k-btn-primary">Registrar entrada</button>
+        </div>
+    </form>
+</dialog>
 
 <script>
-function toggleSidebar() {
-    const sidebar = document.getElementById('adminSidebar');
-    const overlay = document.getElementById('sidebarOverlay');
-    sidebar.classList.toggle('-translate-x-full');
-    overlay.classList.toggle('hidden');
+function abrirMovimento(tipo, produtoId) {
+    const entrada = tipo === 'entrada';
+    document.getElementById('movimentoTipo').value = tipo;
+    document.getElementById('movimentoTitulo').textContent = entrada ? 'Entrada de Estoque' : 'Saída de Estoque';
+    document.getElementById('movimentoSalvar').textContent = entrada ? 'Registrar entrada' : 'Registrar saída';
+    document.getElementById('movimentoProduto').value = produtoId ? String(produtoId) : '';
+    document.getElementById('movimentoQuantidade').value = 1;
+    document.getElementById('modalMovimento').showModal();
 }
 </script>
-</body>
-</html>
+
+<?php require __DIR__ . '/partials/admin-layout-fim.php'; ?>

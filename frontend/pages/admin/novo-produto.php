@@ -53,11 +53,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-require __DIR__ . '/../partials/admin-head.php';
+require __DIR__ . '/partials/admin-head.php';
 ?>
 
 <div class="flex min-h-screen">
-    <?php require __DIR__ . '/../partials/admin-sidebar.php'; ?>
+    <?php require __DIR__ . '/partials/admin-sidebar.php'; ?>
 
     <!-- Área Principal -->
     <div class="flex flex-1 flex-col min-w-0">
