@@ -1,84 +1,54 @@
 <?php
-$activeMenu = $activeMenu ?? 'produtos';
+$activeMenu = $activeMenu ?? 'dashboard';
+
+$menuPrincipal = [
+    ['key' => 'dashboard', 'href' => 'index.php', 'label' => 'Dashboard',
+     'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5 12 12l9-4.5M12 12v9"/>'],
+    ['key' => 'produtos', 'href' => 'produtos.php', 'label' => 'Produtos',
+     'icon' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 11h18M9 4h6l1 3H8l1-3Z"/>'],
+    ['key' => 'estoque', 'href' => 'estoque.php', 'label' => 'Estoque',
+     'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M4 13h4l1.5 2h5L16 13h4M4 13l2-7h12l2 7v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5Z"/>'],
+    ['key' => 'categorias', 'href' => 'categorias.php', 'label' => 'Categorias',
+     'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a2 2 0 0 1 1.41.59l7 7a2 2 0 0 1 0 2.82l-7 7a2 2 0 0 1-2.82 0l-7-7A2 2 0 0 1 3 12V7a4 4 0 0 1 4-4Z"/>'],
+    ['key' => 'pedidos', 'href' => 'pedidos.php', 'label' => 'Pedidos',
+     'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9Z"/>'],
+];
 ?>
 <!-- Overlay Mobile -->
-<div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 z-30 hidden bg-black/40 lg:hidden"></div>
+<div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 z-30 hidden bg-black/30 lg:hidden"></div>
 
 <!-- Sidebar Lateral -->
-<aside id="adminSidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col justify-between bg-kombi-moss text-white transition-transform duration-200 ease-in-out lg:static lg:translate-x-0">
-    <div>
-        <!-- Cabeçalho da Marca / Logo -->
-        <div class="flex items-center justify-between border-b border-white/15 px-6 py-6">
-            <a href="estoque.php" class="flex items-center gap-3">
-                <div class="flex h-11 w-11 items-center justify-center rounded-full bg-kombi-cream text-kombi-brown shadow-sm">
-                    <!-- Ícone Grão de Café / Kombi -->
-                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(-15 12 12)"/>
-                        <path d="M9.5 3.5c2 5.5-1 11.5 2.5 17"/>
-                    </svg>
-                </div>
-                <div class="leading-tight">
-                    <span class="block text-lg font-bold tracking-wide text-kombi-cream">KOMBI</span>
-                    <span class="block text-xs font-normal tracking-widest text-kombi-cream/90 uppercase">Coffee Admin</span>
-                </div>
-            </a>
-            <button type="button" onclick="toggleSidebar()" class="rounded-lg p-1.5 text-kombi-cream hover:bg-white/10 lg:hidden" aria-label="Fechar menu">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
-        </div>
-
-        <!-- Navegação -->
-        <nav class="px-4 py-6">
-            <p class="mb-3 px-3 text-[11px] font-semibold tracking-wider text-kombi-cream/70 uppercase">
-                Menu
-            </p>
-            <ul class="space-y-1.5">
-                <li>
-                    <a href="dashboard.php"
-                       class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition <?= $activeMenu === 'dashboard' ? 'bg-kombi-cream text-kombi-brown shadow-sm' : 'text-kombi-cream hover:bg-white/10' ?>">
-                        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-                            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-                            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-                            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
-                        </svg>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="estoque.php"
-                       class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition <?= $activeMenu === 'produtos' ? 'bg-kombi-cream text-kombi-brown shadow-sm' : 'text-kombi-cream hover:bg-white/10' ?>">
-                        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                        </svg>
-                        <span>Produtos</span>
-                    </a>
-                </li>
-            </ul>
-
-            <p class="mt-8 mb-3 px-3 text-[11px] font-semibold tracking-wider text-kombi-cream/70 uppercase">
-                Geral
-            </p>
-            <ul class="space-y-1.5">
-                <li>
-                    <a href="estoque.php"
-                       class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition <?= $activeMenu === 'estoque' ? 'bg-kombi-cream text-kombi-brown shadow-sm' : 'text-kombi-cream hover:bg-white/10' ?>">
-                        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                        </svg>
-                        <span>Controle de Estoque</span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
+<aside id="adminSidebar" class="fixed inset-y-0 left-0 z-40 flex w-60 -translate-x-full flex-col bg-kombi-page px-4 py-6 transition-transform duration-200 ease-in-out lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+    <div class="flex items-center justify-between px-2">
+        <a href="index.php" class="text-2xl font-medium tracking-tight text-kombi-moss">KOMBI Coffee</a>
+        <button type="button" onclick="toggleSidebar()" class="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 lg:hidden" aria-label="Fechar menu">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
     </div>
 
-    <!-- Rodapé Sidebar / Sair -->
-    <div class="border-t border-white/15 p-4">
+    <nav class="mt-10 flex-1">
+        <p class="mb-4 px-2 text-sm text-gray-600">MENU</p>
+        <ul class="space-y-1.5">
+            <?php foreach ($menuPrincipal as $item): ?>
+                <?php $ativo = $activeMenu === $item['key']; ?>
+                <li>
+                    <a href="<?= $item['href'] ?>"
+                       <?= $ativo ? 'aria-current="page"' : '' ?>
+                       class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition <?= $ativo ? 'bg-kombi-moss font-medium text-white shadow-sm' : 'text-gray-600 hover:bg-kombi-moss/10 hover:text-kombi-moss' ?>">
+                        <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><?= $item['icon'] ?></svg>
+                        <span><?= $item['label'] ?></span>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </nav>
+
+    <div class="border-t border-gray-300 pt-5">
+        <p class="mb-3 px-2 text-sm text-gray-600">GERAL</p>
         <a href="../logout.php"
-           class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-kombi-terracotta px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-90">
+           class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-600 transition hover:bg-red-50 hover:text-red-500">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
             </svg>

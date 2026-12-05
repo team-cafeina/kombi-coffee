@@ -15,78 +15,61 @@ $success = get_flash('success');
 $error = get_flash('error');
 
 $classes = [
-    'recebido' => 'text-bg-primary',
-    'em_preparo' => 'text-bg-warning',
-    'pronto' => 'text-bg-info',
-    'entregue' => 'text-bg-success',
-    'cancelado' => 'text-bg-danger',
+    'recebido' => 'k-badge-info',
+    'em_preparo' => 'k-badge-warn',
+    'pronto' => 'k-badge-ok',
+    'entregue' => 'k-badge-neutral',
+    'cancelado' => 'k-badge-danger',
 ];
 
 $pageTitle = 'Pedidos';
-require __DIR__ . '/partials/header.php';
+$activeMenu = 'pedidos';
+$pageSubtitle = 'Pedidos feitos pelo cardápio digital.';
+require __DIR__ . '/partials/admin-layout-inicio.php';
 ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-    <div>
-        <h1 class="h3 mb-1">Pedidos</h1>
-        <p class="text-body-secondary mb-0">Pedidos feitos pelo cardápio digital.</p>
-    </div>
-</div>
+<?php require __DIR__ . '/partials/admin-alertas.php'; ?>
 
-<?php if ($success !== null): ?>
-    <div class="alert alert-success" role="alert"><?= e($success) ?></div>
-<?php endif; ?>
-
-<?php if ($error !== null): ?>
-    <div class="alert alert-danger" role="alert"><?= e($error) ?></div>
-<?php endif; ?>
-
-<div class="card shadow-sm">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-            <thead class="table-light">
+<section class="k-card overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="k-table">
+            <thead>
                 <tr>
                     <th>Pedido</th>
-                    <th>Cliente</th>
+                    <th class="!text-left">Cliente</th>
                     <th>Telefone</th>
                     <th>Data</th>
-                    <th class="text-center">Itens</th>
-                    <th class="text-end">Total</th>
+                    <th>Itens</th>
+                    <th>Total</th>
                     <th>Status</th>
-                    <th class="text-end">Ações</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
             <tbody>
                 <?php if ($pedidos === []): ?>
                     <tr>
-                        <td colspan="8" class="text-center text-body-secondary py-4">
-                            Nenhum pedido registrado ainda.
-                        </td>
+                        <td colspan="8" class="!py-10 text-gray-500">Nenhum pedido registrado ainda.</td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($pedidos as $pedido): ?>
                         <tr>
-                            <td class="fw-semibold">#<?= (int) $pedido['id'] ?></td>
-                            <td><?= e($pedido['cliente']) ?></td>
-                            <td><?= e($pedido['telefone']) ?></td>
-                            <td class="small">
-                                <?= date('d/m/Y H:i', strtotime((string) $pedido['created_at'])) ?>
-                            </td>
-                            <td class="text-center"><?= (int) $pedido['total_itens'] ?></td>
-                            <td class="text-end">
-                                R$ <?= number_format((float) $pedido['total'], 2, ',', '.') ?>
-                            </td>
+                            <td class="font-semibold text-gray-800">#<?= (int) $pedido['id'] ?></td>
+                            <td class="!text-left font-medium text-gray-800"><?= e($pedido['cliente']) ?></td>
+                            <td class="whitespace-nowrap"><?= e($pedido['telefone']) ?></td>
+                            <td class="whitespace-nowrap text-xs"><?= date('d/m/Y H:i', strtotime((string) $pedido['created_at'])) ?></td>
+                            <td><?= (int) $pedido['total_itens'] ?></td>
+                            <td class="whitespace-nowrap font-medium text-gray-800">R$ <?= number_format((float) $pedido['total'], 2, ',', '.') ?></td>
                             <td>
-                                <span class="badge <?= $classes[$pedido['status']] ?? 'text-bg-secondary' ?>">
+                                <span class="k-badge <?= $classes[$pedido['status']] ?? 'k-badge-neutral' ?>">
                                     <?= e(Pedido::STATUS[$pedido['status']] ?? $pedido['status']) ?>
                                 </span>
                             </td>
-                            <td class="text-end">
-                                <a
-                                    href="pedido-detalhe.php?id=<?= (int) $pedido['id'] ?>"
-                                    class="btn btn-sm btn-outline-primary"
-                                >
-                                    Ver
+                            <td>
+                                <a href="pedido-detalhe.php?id=<?= (int) $pedido['id'] ?>" class="k-icon-btn" title="Ver pedido" aria-label="Ver pedido #<?= (int) $pedido['id'] ?>">
+                                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
                                 </a>
                             </td>
                         </tr>
@@ -95,6 +78,6 @@ require __DIR__ . '/partials/header.php';
             </tbody>
         </table>
     </div>
-</div>
+</section>
 
-<?php require __DIR__ . '/partials/footer.php'; ?>
+<?php require __DIR__ . '/partials/admin-layout-fim.php'; ?>

@@ -61,52 +61,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $pageTitle = $id > 0 ? 'Editar categoria' : 'Nova categoria';
-require __DIR__ . '/partials/header.php';
+$activeMenu = 'categorias';
+$breadcrumb = [['label' => 'Categorias', 'href' => 'categorias.php'], ['label' => $pageTitle]];
+require __DIR__ . '/partials/admin-layout-inicio.php';
 ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-    <div>
-        <h1 class="h3 mb-1"><?= $id > 0 ? 'Editar categoria' : 'Nova categoria' ?></h1>
-        <p class="text-body-secondary mb-0">Ex.: Cafés, Bebidas Frias, Salgados, Doces.</p>
+<form method="post" action="categoria-form.php<?= $id > 0 ? '?id=' . $id : '' ?>" class="flex min-h-full flex-col">
+    <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
+
+    <div class="max-w-xl">
+        <?php require __DIR__ . '/partials/admin-alertas.php'; ?>
+
+        <div class="k-card p-6">
+            <h2 class="text-lg font-semibold text-gray-800"><?= e($pageHeading) ?></h2>
+            <p class="mb-6 text-xs text-gray-500">Ex.: Cafés, Bebidas Frias, Salgados, Doces.</p>
+
+            <label for="nome" class="k-label">Nome da categoria</label>
+            <input type="text" id="nome" name="nome" value="<?= e($nome) ?>" maxlength="60"
+                   placeholder="Ex.: Bolos e tortas" required class="k-input">
+        </div>
     </div>
-    <a href="categorias.php" class="btn btn-outline-secondary">Voltar</a>
-</div>
 
-<?php if ($erros !== []): ?>
-    <div class="alert alert-danger" role="alert">
-        <ul class="mb-0">
-            <?php foreach ($erros as $erro): ?>
-                <li><?= e($erro) ?></li>
-            <?php endforeach; ?>
-        </ul>
+    <div class="mt-8 flex justify-end gap-4 border-t border-gray-200 pt-5">
+        <a href="categorias.php" class="k-btn-cancel min-w-[110px]">Cancelar</a>
+        <button type="submit" class="k-btn-primary min-w-[130px]">Salvar</button>
     </div>
-<?php endif; ?>
+</form>
 
-<div class="card shadow-sm">
-    <div class="card-body p-4">
-        <form method="post" action="categoria-form.php<?= $id > 0 ? '?id=' . $id : '' ?>">
-            <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
-
-            <div class="mb-3">
-                <label for="nome" class="form-label">Nome da categoria</label>
-                <input
-                    type="text"
-                    class="form-control"
-                    id="nome"
-                    name="nome"
-                    value="<?= e($nome) ?>"
-                    maxlength="60"
-                    placeholder="Ex.: Bolos e tortas"
-                    required
-                >
-            </div>
-
-            <div class="d-flex justify-content-end gap-2">
-                <a href="categorias.php" class="btn btn-outline-secondary">Cancelar</a>
-                <button type="submit" class="btn btn-success">Salvar</button>
-            </div>
-        </form>
-    </div>
-</div>
-
-<?php require __DIR__ . '/partials/footer.php'; ?>
+<?php require __DIR__ . '/partials/admin-layout-fim.php'; ?>

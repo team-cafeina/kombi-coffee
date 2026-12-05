@@ -15,71 +15,67 @@ $success = get_flash('success');
 $error = get_flash('error');
 
 $pageTitle = 'Categorias';
-require __DIR__ . '/partials/header.php';
+$activeMenu = 'categorias';
+$pageSubtitle = 'Organize os produtos do cardápio.';
+$headerActions = [['label' => '+ Nova categoria', 'href' => 'categoria-form.php']];
+require __DIR__ . '/partials/admin-layout-inicio.php';
 ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-    <div>
-        <h1 class="h3 mb-1">Categorias</h1>
-        <p class="text-body-secondary mb-0">Organize os produtos do cardápio.</p>
-    </div>
-    <a href="categoria-form.php" class="btn btn-success">+ Nova categoria</a>
-</div>
+<?php require __DIR__ . '/partials/admin-alertas.php'; ?>
 
-<?php if ($success !== null): ?>
-    <div class="alert alert-success" role="alert"><?= e($success) ?></div>
-<?php endif; ?>
-
-<?php if ($error !== null): ?>
-    <div class="alert alert-danger" role="alert"><?= e($error) ?></div>
-<?php endif; ?>
-
-<div class="card shadow-sm">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-            <thead class="table-light">
+<section class="k-card overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="k-table">
+            <thead>
                 <tr>
-                    <th>Categoria</th>
-                    <th class="text-center">Produtos</th>
+                    <th class="!text-left">Categoria</th>
+                    <th>Produtos</th>
                     <th>Cadastrada em</th>
-                    <th class="text-end">Ações</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
             <tbody>
                 <?php if ($categorias === []): ?>
                     <tr>
-                        <td colspan="4" class="text-center text-body-secondary py-4">
-                            Nenhuma categoria cadastrada.
-                        </td>
+                        <td colspan="4" class="!py-10 text-gray-500">Nenhuma categoria cadastrada.</td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($categorias as $categoria): ?>
                         <tr>
-                            <td class="fw-semibold"><?= e($categoria['nome']) ?></td>
-                            <td class="text-center">
-                                <span class="badge text-bg-light"><?= (int) $categoria['total_produtos'] ?></span>
+                            <td class="!text-left">
+                                <div class="flex items-center gap-3">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-white text-kombi-moss">
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a2 2 0 0 1 1.41.59l7 7a2 2 0 0 1 0 2.82l-7 7a2 2 0 0 1-2.82 0l-7-7A2 2 0 0 1 3 12V7a4 4 0 0 1 4-4Z"/>
+                                        </svg>
+                                    </span>
+                                    <span class="font-medium text-gray-800"><?= e($categoria['nome']) ?></span>
+                                </div>
                             </td>
-                            <td class="small text-body-secondary">
-                                <?= date('d/m/Y', strtotime((string) $categoria['created_at'])) ?>
+                            <td>
+                                <span class="k-badge <?= (int) $categoria['total_produtos'] > 0 ? 'k-badge-ok' : 'k-badge-neutral' ?>">
+                                    <?= (int) $categoria['total_produtos'] ?> produto(s)
+                                </span>
                             </td>
-                            <td class="text-end">
-                                <a
-                                    href="categoria-form.php?id=<?= (int) $categoria['id'] ?>"
-                                    class="btn btn-sm btn-outline-primary"
-                                >
-                                    Editar
-                                </a>
-
-                                <form
-                                    method="post"
-                                    action="categoria-excluir.php"
-                                    class="d-inline"
-                                    onsubmit="return confirm('Tem certeza que deseja excluir esta categoria?');"
-                                >
-                                    <input type="hidden" name="id" value="<?= (int) $categoria['id'] ?>">
-                                    <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
-                                </form>
+                            <td class="whitespace-nowrap"><?= date('d/m/Y', strtotime((string) $categoria['created_at'])) ?></td>
+                            <td>
+                                <div class="inline-flex items-center gap-2">
+                                    <a href="categoria-form.php?id=<?= (int) $categoria['id'] ?>" class="k-icon-btn" title="Editar categoria" aria-label="Editar <?= e($categoria['nome']) ?>">
+                                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.9 4.6 2.5 2.5M4 20l1-4L16.2 4.8a1.8 1.8 0 0 1 2.5 0l.5.5a1.8 1.8 0 0 1 0 2.5L8 19l-4 1Z"/>
+                                        </svg>
+                                    </a>
+                                    <form method="post" action="categoria-excluir.php" class="inline"
+                                          onsubmit="return confirm('Tem certeza que deseja excluir esta categoria?');">
+                                        <input type="hidden" name="id" value="<?= (int) $categoria['id'] ?>">
+                                        <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
+                                        <button type="submit" class="k-icon-btn" title="Excluir categoria" aria-label="Excluir <?= e($categoria['nome']) ?>">
+                                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>
+                                            </svg>
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -87,6 +83,6 @@ require __DIR__ . '/partials/header.php';
             </tbody>
         </table>
     </div>
-</div>
+</section>
 
-<?php require __DIR__ . '/partials/footer.php'; ?>
+<?php require __DIR__ . '/partials/admin-layout-fim.php'; ?>
