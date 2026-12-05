@@ -8,7 +8,14 @@ $produtos = $produtoModel->disponiveis();
 $bebidas = [];
 $comidas = [];
 
+// Produtos do "Especial de Natal": já têm cards próprios no topo da página.
+$idsEspecialNatal = [11, 12, 13];
+
 foreach ($produtos as $produto) {
+    if (in_array((int) $produto['id'], $idsEspecialNatal, true)) {
+        continue;
+    }
+
     if (in_array($produto['categoria'], ['Bebidas Frias', 'Cafés'], true)) {
         $bebidas[] = $produto;
     } else {
