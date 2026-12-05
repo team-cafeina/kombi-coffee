@@ -26,6 +26,11 @@ declare(strict_types=1); ?>
         .home-franqueado-texto { font-size: 18px; }
         .texto-justificado { text-align: left; }
 
+        /* Seção "kombi style": espaçamento depois da remoção das legendas. */
+        #produtos { padding-top: 48px; padding-bottom: 16px; }
+        #produtos h2 { margin-bottom: 28px; }
+        .home-produtos-grid { row-gap: 24px; }
+
         @media (min-width: 768px) {
             .home-nav { column-gap: 56px; }
             .home-cta-botao { padding: 18px 72px; font-size: 24px; }
@@ -33,6 +38,9 @@ declare(strict_types=1); ?>
             .home-historia-texto { font-size: 20px; }
             .home-franqueado-texto { font-size: 24px; }
             .texto-justificado { text-align: justify; }
+            #produtos { padding-top: 72px; padding-bottom: 24px; }
+            #produtos h2 { margin-bottom: 40px; }
+            .home-produtos-grid { row-gap: 32px; }
         }
     </style>
 </head>
@@ -164,7 +172,7 @@ declare(strict_types=1); ?>
                 </h2>
 
 
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-12">
+                <div class="home-produtos-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6">
 
                     <a href="../produto.html?item=bolsa" class="group text-left">
 
