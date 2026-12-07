@@ -1,29 +1,24 @@
-# Banco de Dados
+# Banco de dados — KOMBI Coffee
 
-> Documente nesta pasta a estrutura MySQL do projeto e a forma correta de versioná-la.
+O banco da aplicação chama-se `kombi_coffee` e é compatível com MySQL/MariaDB.
 
-## Para que serve
+## Scripts
 
-Use esta pasta como referência para o modelo de dados da equipe, para a exportação do SQL e para a evolução do banco ao longo da disciplina.
+- [`database.sql`](database.sql): script mestre reproduzível, com criação do banco, tabelas e dados de demonstração.
+- [`scripts/ddl.sql`](scripts/ddl.sql): somente criação da estrutura (DDL).
+- [`scripts/dml.sql`](scripts/dml.sql): dados iniciais de demonstração (DML); executar depois do DDL.
+- [`scripts/dql.sql`](scripts/dql.sql): consultas de leitura para conferência (DQL).
+- [`migrations/`](migrations/): alterações incrementais para bancos já existentes. Aplicar apenas as que ainda não foram executadas, na ordem da data.
 
-Utilize esta pasta para versionar a estrutura do banco MySQL do projeto.
+## Estrutura e modelo
 
-## Arquivo principal
+O diagrama ER e o resumo do dicionário de dados ficam em [`docs/database-diagram.md`](../docs/database-diagram.md). As instruções da aplicação ficam em [`docs/entrega-final/DOCUMENTACAO_TECNICA.md`](../docs/entrega-final/DOCUMENTACAO_TECNICA.md).
 
-```text
-database.sql
-```
+## Importar no phpMyAdmin
 
-Ele deve permitir que outro integrante da equipe consiga criar a estrutura básica do banco utilizando o phpMyAdmin.
+1. Inicie MySQL/MariaDB no XAMPP.
+2. Abra `http://localhost/phpmyadmin`.
+3. Importe `database/database.sql` para montar o banco de demonstração.
+4. Para um banco que já contém tabelas, aplique as migrações pendentes em vez de reimportar o script mestre.
 
-## Modelo visual
-
-O diagrama ER do banco está em [`docs/database-diagram.md`](../docs/database-diagram.md).
-
-## Regras
-
-- Não exporte dados pessoais reais;
-- Não adicione senhas em texto puro;
-- Utilize chaves primárias;
-- Utilize chaves estrangeiras nos relacionamentos quando aplicável;
-- Mantenha o SQL atualizado quando a estrutura do banco mudar.
+O script mestre é um dump lógico com estrutura e dados de demonstração, não uma cópia dos dados atuais do banco local. Não exporte dados pessoais reais ou credenciais locais. As senhas de demonstração do seed não devem ser usadas em um servidor público.

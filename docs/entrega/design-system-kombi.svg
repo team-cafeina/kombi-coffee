@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
+  <defs>
+    <style>
+      text{font-family:Poppins,Arial,sans-serif;fill:#4B2E1F}.title{font-size:48px;font-weight:700}.subtitle{font-size:20px;fill:#796C62}.section{font-size:20px;font-weight:700;letter-spacing:1px}.label{font-size:15px;font-weight:600}.body{font-size:16px}.small{font-size:13px;fill:#796C62}.token{font-size:13px;font-weight:600}.card{fill:#FFFDF0;stroke:#E7E0C8;stroke-width:1.5}.line{stroke:#E7E0C8;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1600" height="1120" fill="#F8F8D9"/>
+  <rect x="0" y="0" width="1600" height="18" fill="#8D4805"/>
+  <text x="96" y="105" class="title">KOMBI Coffee</text>
+  <text x="98" y="145" class="subtitle">Design System · fundamentos visuais e componentes</text>
+  <rect x="1282" y="72" width="222" height="46" rx="23" fill="#7E8C54"/>
+  <text x="1393" y="101" text-anchor="middle" font-size="14" font-family="Poppins,Arial,sans-serif" font-weight="600" fill="#FFFDF0">TEAM CAFEÍNA</text>
+
+  <rect x="80" y="190" width="1440" height="264" rx="20" class="card"/>
+  <text x="112" y="235" class="section">01 · PALETA DE CORES</text>
+  <text x="112" y="263" class="small">Cores principais da marca aplicadas em superfícies, ações e destaques.</text>
+  <g transform="translate(112 290)">
+    <rect width="246" height="98" rx="12" fill="#F8F8D9" stroke="#D7D3B6"/><text x="16" y="65" class="token">CREME</text><text x="16" y="86" class="small">#F8F8D9 · fundo</text>
+    <rect x="266" width="246" height="98" rx="12" fill="#8D4805"/><text x="282" y="65" font-size="14" font-family="Poppins,Arial,sans-serif" font-weight="600" fill="#FFFDF0">MARROM CAFÉ</text><text x="282" y="86" font-size="13" font-family="Poppins,Arial,sans-serif" fill="#F4D7B4">#8D4805 · texto</text>
+    <rect x="532" width="246" height="98" rx="12" fill="#E35336"/><text x="548" y="65" font-size="14" font-family="Poppins,Arial,sans-serif" font-weight="600" fill="#FFFDF0">TERRACOTA</text><text x="548" y="86" font-size="13" font-family="Poppins,Arial,sans-serif" fill="#FFF0E8">#E35336 · ação</text>
+    <rect x="798" width="246" height="98" rx="12" fill="#E2A700"/><text x="814" y="65" class="token">MOSTARDA</text><text x="814" y="86" class="small">#E2A700 · destaque</text>
+    <rect x="1064" width="246" height="98" rx="12" fill="#7E8C54"/><text x="1080" y="65" font-size="14" font-family="Poppins,Arial,sans-serif" font-weight="600" fill="#FFFDF0">VERDE OLIVA</text><text x="1080" y="86" font-size="13" font-family="Poppins,Arial,sans-serif" fill="#F0F2E4">#7E8C54 · apoio</text>
+  </g>
+
+  <rect x="80" y="478" width="700" height="250" rx="20" class="card"/>
+  <text x="112" y="523" class="section">02 · TIPOGRAFIA</text>
+  <text x="112" y="578" font-size="36" font-family="Poppins,Arial,sans-serif" font-weight="700" fill="#8D4805">Uma pausa com afeto.</text>
+  <text x="112" y="614" class="body">Poppins · títulos 600–700 · corpo 400–500</text>
+  <text x="112" y="648" class="small">Título 36/44 · subtítulo 24/32 · corpo 16/24 · legenda 13/18</text>
+  <text x="112" y="689" class="small">Manter frases curtas e contraste confortável sobre o fundo creme.</text>
+
+  <rect x="800" y="478" width="720" height="250" rx="20" class="card"/>
+  <text x="832" y="523" class="section">03 · GRID E ESPAÇAMENTO</text>
+  <text x="832" y="562" class="body">Grid desktop: 12 colunas · margem 80 px · gutter 24 px</text>
+  <text x="832" y="592" class="body">Ritmo: escala de 8 px · seções com respiro vertical</text>
+  <g transform="translate(832 618)" fill="#7E8C54" opacity=".78">
+    <rect width="38" height="52" rx="5"/><rect x="52" width="38" height="52" rx="5"/><rect x="104" width="38" height="52" rx="5"/><rect x="156" width="38" height="52" rx="5"/><rect x="208" width="38" height="52" rx="5"/><rect x="260" width="38" height="52" rx="5"/><rect x="312" width="38" height="52" rx="5"/><rect x="364" width="38" height="52" rx="5"/><rect x="416" width="38" height="52" rx="5"/><rect x="468" width="38" height="52" rx="5"/><rect x="520" width="38" height="52" rx="5"/><rect x="572" width="38" height="52" rx="5"/>
+  </g>
+
+  <rect x="80" y="752" width="1440" height="286" rx="20" class="card"/>
+  <text x="112" y="797" class="section">04 · COMPONENTES E ESTADOS</text>
+  <g transform="translate(112 825)">
+    <rect width="260" height="174" rx="14" fill="#F8F8D9" stroke="#E7E0C8"/><text x="18" y="29" class="label">Botões</text><rect x="18" y="48" width="138" height="42" rx="21" fill="#8D4805"/><text x="87" y="75" text-anchor="middle" font-size="14" font-family="Poppins,Arial,sans-serif" font-weight="600" fill="#FFFDF0">Ver cardápio</text><rect x="18" y="105" width="138" height="42" rx="21" fill="#FFFDF0" stroke="#8D4805" stroke-width="2"/><text x="87" y="132" text-anchor="middle" font-size="14" font-family="Poppins,Arial,sans-serif" font-weight="600" fill="#8D4805">Secundário</text>
+    <rect x="280" width="260" height="174" rx="14" fill="#F8F8D9" stroke="#E7E0C8"/><text x="298" y="29" class="label">Campo de formulário</text><rect x="298" y="52" width="224" height="46" rx="8" fill="#FFFDF0" stroke="#B8B39B"/><text x="312" y="81" class="small">Seu e-mail</text><rect x="298" y="115" width="224" height="46" rx="8" fill="#FFFDF0" stroke="#E35336" stroke-width="2"/><text x="312" y="144" font-size="13" font-family="Poppins,Arial,sans-serif" fill="#8D4805">Estado de foco / erro</text>
+    <rect x="560" width="260" height="174" rx="14" fill="#F8F8D9" stroke="#E7E0C8"/><text x="578" y="29" class="label">Card de produto</text><rect x="578" y="47" width="224" height="112" rx="12" fill="#FFFDF0"/><rect x="592" y="61" width="64" height="64" rx="10" fill="#E9E4D3"/><circle cx="624" cy="93" r="20" fill="#7E8C54"/><text x="668" y="78" class="label">Café da casa</text><text x="668" y="103" class="small">Descrição breve</text><text x="668" y="133" font-size="15" font-family="Poppins,Arial,sans-serif" font-weight="700" fill="#8D4805">R$ 18,00</text>
+    <rect x="840" width="420" height="174" rx="14" fill="#F8F8D9" stroke="#E7E0C8"/><text x="858" y="29" class="label">Navegação e variações</text><rect x="858" y="49" width="384" height="44" rx="10" fill="#FFFDF0"/><text x="878" y="77" class="body">Início　 Cardápio　 História　 Localidade</text><rect x="858" y="111" width="82" height="38" rx="19" fill="#7E8C54"/><text x="899" y="136" text-anchor="middle" font-size="13" font-family="Poppins,Arial,sans-serif" font-weight="600" fill="#FFFDF0">Padrão</text><rect x="952" y="111" width="82" height="38" rx="19" fill="#E35336"/><text x="993" y="136" text-anchor="middle" font-size="13" font-family="Poppins,Arial,sans-serif" font-weight="600" fill="#FFFDF0">Ativo</text><rect x="1046" y="111" width="82" height="38" rx="19" fill="#FFFDF0" stroke="#8D4805" stroke-width="2"/><text x="1087" y="136" text-anchor="middle" font-size="13" font-family="Poppins,Arial,sans-serif" font-weight="600" fill="#8D4805">Foco</text>
+  </g>
+  <text x="80" y="1080" class="small">KOMBI Coffee · guia complementar baseado na identidade visual do projeto e nos tokens do front-end.</text>
+</svg>

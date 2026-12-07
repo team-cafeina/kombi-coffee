@@ -37,6 +37,7 @@ require_once __DIR__ . '/../models/MovimentoEstoque.php';
 require_once __DIR__ . '/../models/Categoria.php';
 require_once __DIR__ . '/../models/Cliente.php';
 require_once __DIR__ . '/../models/Pedido.php';
+require_once __DIR__ . '/../models/SolicitacaoFranquia.php';
 require_once __DIR__ . '/../services/Auth.php';
 require_once __DIR__ . '/../services/Carrinho.php';
 

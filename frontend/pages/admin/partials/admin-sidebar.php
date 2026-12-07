@@ -12,6 +12,8 @@ $menuPrincipal = [
      'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a2 2 0 0 1 1.41.59l7 7a2 2 0 0 1 0 2.82l-7 7a2 2 0 0 1-2.82 0l-7-7A2 2 0 0 1 3 12V7a4 4 0 0 1 4-4Z"/>'],
     ['key' => 'pedidos', 'href' => 'pedidos.php', 'label' => 'Pedidos',
      'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9Z"/>'],
+    ['key' => 'franquias', 'href' => 'solicitacoes-franquia.php', 'label' => 'Interessados em franquia',
+     'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5a4 4 0 0 1 8 0v2m-9 0h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm2 5 2 2 4-4"/>'],
 ];
 ?>
 <!-- Overlay Mobile -->

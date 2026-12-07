@@ -39,6 +39,17 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+-- INTERESSE EM FRANQUIA ENVIADO PELO FORMULÁRIO PÚBLICO
+CREATE TABLE IF NOT EXISTS solicitacoes_franquia (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    email VARCHAR(180) NOT NULL,
+    mensagem TEXT NOT NULL,
+    status ENUM('nova', 'em_atendimento', 'concluida') NOT NULL DEFAULT 'nova',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
 -- ==========================================================
 -- CATEGORIAS DO CARDÁPIO
 -- Ex.: Cafés, Bebidas Frias, Salgados, Doces.

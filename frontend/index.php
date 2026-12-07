@@ -1,6 +1,43 @@
 <?php
 
-declare(strict_types=1); ?>
+declare(strict_types=1);
+
+require_once __DIR__ . '/../backend/config/bootstrap.php';
+
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $token = (string) ($_POST['csrf_token'] ?? '');
+    $nome = trim((string) ($_POST['nome'] ?? ''));
+    $email = trim((string) ($_POST['email'] ?? ''));
+    $mensagem = trim((string) ($_POST['mensagem'] ?? ''));
+
+    if ($token === '' || !hash_equals($_SESSION['csrf_token'], $token)) {
+        flash('error', 'A sessão expirou. Atualize a página e tente novamente.');
+    } elseif (
+        $nome === '' || mb_strlen($nome) > 120
+        || !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 180
+        || $mensagem === '' || mb_strlen($mensagem) > 2000
+    ) {
+        flash('error', 'Confira seu nome, e-mail e mensagem antes de enviar.');
+    } else {
+        try {
+            (new SolicitacaoFranquia($pdo))->criar($nome, $email, $mensagem);
+            flash('success', 'Recebemos seu interesse em abrir uma franquia. Obrigado!');
+        } catch (Throwable $erro) {
+            error_log('Falha ao salvar solicitação de franquia: ' . $erro->getMessage());
+            flash('error', 'Não foi possível enviar agora. Tente novamente em instantes.');
+        }
+    }
+
+    redirect('index.php#franqueado');
+}
+
+$mensagemSucessoFranquia = get_flash('success');
+$mensagemErroFranquia = get_flash('error');
+?>
 <!DOCTYPE html>
 <html lang="pt-br" class="scroll-smooth">
 
@@ -381,7 +418,15 @@ declare(strict_types=1); ?>
 
                 </div>
 
-                <form class="w-full flex flex-col gap-4">
+                <?php if ($mensagemSucessoFranquia !== null): ?>
+                    <p class="mb-4 rounded-lg border border-green-700/20 bg-green-50 px-4 py-3 text-sm text-green-800" role="status"><?= e($mensagemSucessoFranquia) ?></p>
+                <?php endif; ?>
+                <?php if ($mensagemErroFranquia !== null): ?>
+                    <p class="mb-4 rounded-lg border border-red-700/20 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert"><?= e($mensagemErroFranquia) ?></p>
+                <?php endif; ?>
+
+                <form method="post" action="index.php#franqueado" class="w-full flex flex-col gap-4">
+                    <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
 
                     <!-- Nome -->
                     <div class="flex flex-col gap-1">
