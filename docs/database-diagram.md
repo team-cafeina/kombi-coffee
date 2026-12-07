@@ -3,6 +3,12 @@
 > Modelo lógico do banco `kombi_coffee` (MySQL / MariaDB / phpMyAdmin).
 > Script de criação e dados iniciais: [`database/database.sql`](../database/database.sql).
 
+## Schema e modelo conceitual (MER)
+
+O modelo conceitual identifica clientes, pedidos, itens de pedido, produtos, categorias, movimentações de estoque, usuários e solicitações de franquia. Um cliente pode realizar vários pedidos; cada pedido possui itens; cada item referencia um produto. Produtos pertencem a uma categoria e podem ter várias movimentações de estoque. Usuários podem ser responsáveis por movimentações administrativas. Solicitações de franquia são independentes desse fluxo de compra.
+
+O modelo lógico/DER está representado abaixo em Mermaid. As tabelas `users` e `solicitacoes_franquia` são independentes. As tabelas transacionais usam chaves primárias e estrangeiras conforme indicado no diagrama e no dicionário resumido.
+
 ## Diagrama Entidade-Relacionamento
 
 ```mermaid
@@ -15,6 +21,16 @@ erDiagram
         varchar role
         tinyint aceitou_termos
         datetime termos_aceitos_em
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    solicitacoes_franquia {
+        int id PK
+        varchar nome
+        varchar email
+        text mensagem
+        enum status
         timestamp created_at
         timestamp updated_at
     }
@@ -98,7 +114,12 @@ erDiagram
 | `users` → `movimentacoes_estoque` | 1:N | `movimentacoes_estoque.usuario_id` | Registra qual funcionário fez a movimentação (`RESTRICT`) |
 
 > A tabela `users` é independente: guarda as contas de acesso ao painel
-> (administradores e funcionários) e não possui chave estrangeira.
+> (administradores e funcionários) e não possui chave estrangeira. A tabela
+> `solicitacoes_franquia` também é independente e guarda os contatos do formulário público.
+
+## Exportação do MySQL Workbench
+
+O diagrama acima é a representação Mermaid mantida junto à documentação. A imagem/PDF exportada diretamente do MySQL Workbench ainda precisa ser gerada pela equipe após abrir o modelo atualizado. Adicionar o arquivo exportado nesta pasta antes da submissão final.
 
 ## Dicionário de dados (resumo)
 
@@ -112,6 +133,17 @@ erDiagram
 | `role` | VARCHAR(50) | `admin` ou `funcionario` |
 | `aceitou_termos` | TINYINT(1) | aceite do termo de uso |
 | `termos_aceitos_em` | DATETIME | data/hora do aceite |
+
+### `solicitacoes_franquia` — contatos sobre franquias
+| Campo | Tipo | Regra |
+|---|---|---|
+| `id` | INT UNSIGNED | PK, auto incremento |
+| `nome` | VARCHAR(120) | obrigatório |
+| `email` | VARCHAR(180) | obrigatório |
+| `mensagem` | TEXT | obrigatório |
+| `status` | ENUM | `nova`, `em_atendimento`, `concluida` |
+| `created_at` | TIMESTAMP | data/hora do envio |
+| `updated_at` | TIMESTAMP | atualizado na alteração |
 
 ### `categorias`
 | Campo | Tipo | Regra |
