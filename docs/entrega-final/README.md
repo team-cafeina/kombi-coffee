@@ -10,8 +10,8 @@ Pasta com documentos da equipe e materiais de apoio para a apresentação do Pro
 | Requisitos e regras de negócio | [`REQUISITOS_E_REGRAS.md`](REQUISITOS_E_REGRAS.md) |
 | Documentação técnica | [`DOCUMENTACAO_TECNICA.md`](DOCUMENTACAO_TECNICA.md) |
 | Roteiro da apresentação | [`ROTEIRO_APRESENTACAO.md`](ROTEIRO_APRESENTACAO.md) |
-| Apresentação do projeto no LinkedIn | [Ver publicação](LINK_DO_POST_1) |
-| Demonstração do site em vídeo no LinkedIn | [Ver publicação](LINK_DO_POST_2) | |
+| Apresentação do projeto no LinkedIn | [Ver publicação](https://lnkd.in/p/dyyfsTms) |
+| Demonstração do site em vídeo no LinkedIn | [Ver publicação](https://lnkd.in/p/dzwjS_6V) | |
 | Capturas sem dados pessoais de clientes | [`evidencias/`](evidencias/) |
 | Diagrama e resumo do dicionário | [`../database-diagram.md`](../database-diagram.md) |
 | Diagrama do banco em imagem | [`diagrama-banco-kombi-coffee.png`](diagrama-banco-kombi-coffee.png) |
