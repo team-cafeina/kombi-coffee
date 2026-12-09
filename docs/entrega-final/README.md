@@ -20,6 +20,7 @@ Pasta com documentos da equipe e materiais de apoio para a apresentação do Pro
 | Plano PRD, TECH e TASKS | [`../../AGENTS.md`](../../AGENTS.md) |
 | SQL de criação e demonstração | [`../../database/database.sql`](../../database/database.sql) |
 | SQL organizado por tipo | [`../../database/scripts/`](../../database/scripts/) |
+| Vídeo da demonstração do sistema | [Baixar vídeo](evid%C3%AAncias/Grava%C3%A7%C3%A3o%20de%20Tela%202026-12-06%20205613.mp4) |
 
 ## Antes de entregar
 
